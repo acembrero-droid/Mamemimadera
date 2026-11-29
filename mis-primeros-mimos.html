@@ -327,10 +327,20 @@
 
     <!-- Placa de nacimiento -->
     <div class="product-card fade-in">
-      <div class="product-img" onclick="openLightbox('images/nacimiento.jpg')">
-        <img src="images/nacimiento.jpg" alt="Placa nacimiento">
+      <div class="product-img" style="position:relative; height:250px;">
+        <div class="mini-carousel">
+          <div class="mini-track" id="placaNacTrack">
+            <img src="images/nacimiento.jpg" alt="Placa de nacimiento" onclick="openLightbox(this.src)">
+            <img src="images/placa-nacimiento-rio.jpg" alt="Placa de nacimiento Río con nombre y estrellas en azul claro que brilla en la oscuridad" onclick="openLightbox(this.src)">
+          </div>
+          <button class="mc-btn mc-prev" onclick="movePlacaNac(-1)">‹</button>
+          <button class="mc-btn mc-next" onclick="movePlacaNac(1)">›</button>
+          <div class="mc-dots">
+            <div class="mc-dot active" onclick="goPlacaNac(0)"></div>
+            <div class="mc-dot" onclick="goPlacaNac(1)"></div>
+          </div>
+        </div>
         <span class="personalizable-badge">Personalizable</span>
-        <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
         <p class="product-cat">Detallitos para bebés</p>
@@ -354,8 +364,9 @@
           <div class="opt-row"><label class="opt-label">Longitud al nacer</label><input type="text" class="opt-input" id="pnac-m-longitud" placeholder="ej. 50 cm"></div>
           <div class="opt-row">
             <label class="opt-label">Color del nombre y estrellitas en 3D</label>
-            <select class="opt-input" id="pnac-m-color">
+            <select class="opt-input" id="pnac-m-color" onchange="if(this.value.indexOf('Azul claro')===0) goPlacaNac(1)">
               <option value="">Elige color</option>
+              <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
               <option value="Verde menta">Verde menta</option>
               <option value="Blanco">Blanco</option>
               <option value="Negro">Negro</option>
@@ -667,6 +678,7 @@
           <input type="text" id="tAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="ternuraColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
+            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -743,6 +755,7 @@
           <input type="text" id="hAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="huellaColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
+            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -816,6 +829,7 @@
           <input type="text" id="dAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="tesoroColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
+            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -1047,6 +1061,17 @@
     track.closest('.mini-carousel').querySelectorAll('.mc-dot').forEach((d, j) => d.classList.toggle('active', j === i));
   }
   setInterval(() => moveChupete(1), 3500);
+
+  // Carrusel de la placa de nacimiento
+  let placaNacIdx = 0;
+  function movePlacaNac(dir) { placaNacIdx = (placaNacIdx + dir + 2) % 2; goPlacaNac(placaNacIdx); }
+  function goPlacaNac(i) {
+    placaNacIdx = i;
+    const track = document.getElementById('placaNacTrack');
+    track.style.transform = `translateX(-${i * 100}%)`;
+    track.closest('.mini-carousel').querySelectorAll('.mc-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  }
+  setInterval(() => movePlacaNac(1), 4000);
 
   // Placa de nacimiento
   function addCartPlacaNac(prefix) {
