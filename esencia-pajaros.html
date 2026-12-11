@@ -164,14 +164,14 @@
       <h2>Pájaros en vuelo · Pitarra</h2>
       <p class="product-desc">Pájaros grabados al láser que simulan el vuelo. Esta es la colección de la pitarra: tres momentos del vuelo, de unos 20 cm de largo cada uno y con su enganche para colgar. Elige los que quieras y cuélgalos a distintas alturas para simular el vuelo. Acabado con barniz mate.</p>
       <div class="price"><span>15 €</span> <small>por pieza · IVA incluido</small></div>
-      <p class="teaser">A partir de 3 piezas, <strong>14 € cada una</strong> (el vuelo completo, una de cada, sale por 42 €).</p>
+      <p class="teaser">De 3 a 9 piezas, <strong>14 € cada una</strong> (el vuelo completo, una de cada, sale por 42 €). Con <strong>10 o más</strong>, <strong>12 € cada una</strong>.</p>
 
       <div class="field">
         <label>¿Cuántas quieres de cada una?</label>
         <div class="pit-grid">
-          <div class="pit-item"><span>Izquierda<br><small>alas hacia abajo</small></span><select class="pit-cant" data-nombre="Izquierda (alas hacia abajo)" aria-label="Cantidad de pitarras de la izquierda"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-          <div class="pit-item"><span>Centro<br><small>alas abiertas</small></span><select class="pit-cant" data-nombre="Centro (alas abiertas hacia arriba)" aria-label="Cantidad de pitarras del centro"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-          <div class="pit-item"><span>Derecha<br><small>ala levantada</small></span><select class="pit-cant" data-nombre="Derecha (ala levantada)" aria-label="Cantidad de pitarras de la derecha"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <div class="pit-item"><span>Izquierda<br><small>alas hacia abajo</small></span><select class="pit-cant" data-nombre="Izquierda (alas hacia abajo)" aria-label="Cantidad de pitarras de la izquierda"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+          <div class="pit-item"><span>Centro<br><small>alas abiertas</small></span><select class="pit-cant" data-nombre="Centro (alas abiertas hacia arriba)" aria-label="Cantidad de pitarras del centro"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+          <div class="pit-item"><span>Derecha<br><small>ala levantada</small></span><select class="pit-cant" data-nombre="Derecha (ala levantada)" aria-label="Cantidad de pitarras de la derecha"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         </div>
         <p class="field-note" id="pit-resumen">Elige al menos una pieza.</p>
       </div>
@@ -243,7 +243,7 @@
 (function () {
   var sels = document.querySelectorAll('.pit-cant');
   var msg = document.getElementById('msg-pitarras');
-  function precio(n) { return n >= 3 ? 14 : 15; }
+  function precio(n) { return n >= 10 ? 12 : (n >= 3 ? 14 : 15); }
   function reparto() {
     var r = [];
     sels.forEach(function (s) { var n = parseInt(s.value, 10) || 0; if (n > 0) r.push({ nombre: s.getAttribute('data-nombre'), n: n }); });
@@ -254,7 +254,7 @@
     var r = reparto(), n = total(r), p = precio(n);
     document.getElementById('pit-total').textContent = (n * p) + ' €';
     document.getElementById('pit-resumen').textContent = n === 0 ? 'Elige al menos una pieza.'
-      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' €' + (n >= 3 ? ' · precio de vuelo completo' : ' · con 3 o más piezas, 14 € cada una');
+      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' €' + (n >= 10 ? ' · precio por cantidad' : (n >= 3 ? ' · precio de vuelo completo · con 10 o más, 12 € cada una' : ' · con 3 o más piezas, 14 € cada una'));
     msg.textContent = '';
   }
   sels.forEach(function (s) { s.addEventListener('change', pintar); });
