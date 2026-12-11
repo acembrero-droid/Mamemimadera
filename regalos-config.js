@@ -20,7 +20,7 @@ window.REGALOS = {
     { id: 'mama', primero: 'Llavero · Mamá', nombre: 'Para mamá y abuela', sub: 'Llaveros · Marcapáginas · Collares', imagen: 'images/llavero.jpg', palabras: 'mama madre mami abuela abuelita abu yaya nana dia de la madre' },
     { id: 'profes', primero: 'Placa de profe', nombre: 'Para profes', sub: 'Placa de profe · Libretas · Marcapáginas', imagen: 'images/placa_profe.jpg', palabras: 'profe profes profesor profesora maestra maestro cole colegio fin de curso' },
     { id: 'cumple', primero: 'Placa de felicitación', nombre: 'Cumpleaños y felicitaciones', sub: 'Placas y discos para felicitar · Llaveros', imagen: 'images/placa_cumple.jpg', palabras: 'cumpleaños cumple aniversario felicitar felicitacion regalo detalle' },
-    { id: 'casa', primero: 'Imán · Mandala Elefante', nombre: 'Para casa y recuerdos', sub: 'Imanes · Abrebotellas · Discos', imagen: 'images/iman_elefante.jpg', palabras: 'casa hogar cocina mesa recuerdo recuerdos pueblo baides decoracion' },
+    { id: 'casa', primero: 'Pájaros en vuelo · Pitarra', nombre: 'Para casa y recuerdos', sub: 'Pájaros en vuelo · Imanes · Discos', imagen: 'images/pitarras-vuelo.jpg', palabras: 'casa hogar cocina mesa recuerdo recuerdos pueblo baides decoracion' },
     { id: 'lectores', primero: 'Marcapáginas grabado', nombre: 'Para lectores', sub: 'Marcapáginas · Discos Sant Jordi', imagen: 'images/marcapag_cafe.jpg', palabras: 'lector lectora libro libros leer lectura sant jordi' }
   ],
   tipos: { llaveros: 'Llaveros', imanes: 'Imanes', discos: 'Discos y placas', marcapaginas: 'Marcapáginas', decoracion: 'Decoración', joyas: 'Collares', papeleria: 'Libretas', mesa: 'Para la mesa', otros: 'Otros' },
