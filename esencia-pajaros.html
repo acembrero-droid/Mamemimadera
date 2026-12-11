@@ -131,7 +131,9 @@
       #productos, #exclusiva { padding-left: 1rem; padding-right: 1rem; }
     }
     .pit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
-    .pit-item { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .pit-grid { align-items: stretch; }
+    .pit-item { display: grid; grid-template-rows: 1fr auto; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .pit-item select { align-self: end; }
     .pit-item small { font-weight: 300; color: var(--text-mid); font-size: 0.75rem; }
     .pit-item select { width: 100%; padding: 0.65rem 0.8rem; border: 1.5px solid var(--wood-light); border-radius: 12px; background: var(--cream); font-family: 'Nunito', sans-serif; font-size: 0.95rem; color: var(--text); }
     .pit-item select:focus { outline: none; border-color: var(--mint-dark); }
