@@ -73,6 +73,7 @@
 
   function pintar(cont) {
     var T = TIPOS[cont.getAttribute('data-adorno-mascotas')] || TIPOS.perro;
+    var plegable = cont.getAttribute('data-plegable') === '1';
     css();
     var P = T.id + '-';   // prefijo de ids (no se repiten entre tarjetas)
     var tramos = T.precios.map(function (t, i) {
@@ -97,6 +98,7 @@
         '<h3>' + esc(T.nombre) + '</h3>' +
         '<p class="product-desc hu-desc">' + esc(T.descripcion) + '</p>' +
         '<div class="price-block">' + tramos + '<p class="price-note">✦ IVA incluido · El nombre no lleva suplemento · Toque de color pintado a mano: +' + COLOR + ' € / u</p></div>' +
+        (plegable ? '<button type="button" class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button><div class="product-collapsible"><div>' : '') +
         '<div class="price-alert">' + aviso + '</div>' +
         '<div class="product-options">' +
           '<div class="opt-row"><label class="opt-label" for="' + P + 'qty">Cantidad:</label>' +
@@ -114,9 +116,10 @@
           '<a href="' + WA('Hola! Me gustaría un adorno navideño 100% personalizado de ' + T.suyoMsg + ', con el dibujo sacado de su foto') + '" class="btn-contact" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>' +
           '<a href="mailto:hola@mamemimadera.es?subject=' + encodeURIComponent('Adorno navideño 100% personalizado') + '&body=' + encodeURIComponent('Hola! Me gustaría un adorno navideño 100% personalizado de ' + T.suyoMsg + ', con el dibujo sacado de su foto (te la adjunto).') + '" class="am-sec">Por email</a>' +
         '</div>' +
+        (plegable ? '</div></div>' : '') +
       '</div>';
     var card = document.createElement('div');
-    card.className = 'product-card t-ficha expanded fade-in visible';
+    card.className = 'product-card t-ficha' + (plegable ? '' : ' expanded') + ' fade-in visible';
     card.id = T.id;
     card.innerHTML = imgs + cuerpo;
     cont.parentNode.replaceChild(card, cont);

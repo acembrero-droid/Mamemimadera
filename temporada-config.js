@@ -41,7 +41,11 @@ window.TEMPORADA_CONFIG = {
       aviso: '🎁 Si quieres tu pedido personalizado para Navidad, hazlo con tiempo: en fechas de alta demanda los plazos se amplían.',
       productos: [
         { ficha: 'tabla-navidad', nombre: 'Tabla de cocina · Navidad' },
+        { ficha: 'tabla-ciervo', nombre: 'Tabla de cocina · Ciervo' },
         { ficha: 'adorno-navidad', nombre: 'Adorno · Mi primera Navidad' },
+        { ficha: 'adorno-calado', nombre: 'Adorno · Mi primera Navidad calado' },
+        { ficha: 'adorno-hermanos', nombre: 'Adorno · Soy hermano/a' },
+        { ficha: 'adorno-familia', nombre: 'Adornos navideños · Para la familia' },
         { ficha: 'adorno-perro', nombre: 'Adorno navideño · Mi perro' },
         { ficha: 'adorno-gato', nombre: 'Adorno navideño · Mi gato' },
         { ficha: 'adorno-otro-peludo', nombre: 'Adorno navideño · Para otro peludo' },

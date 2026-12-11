@@ -141,11 +141,11 @@
     .t-galeria.t-gal-cuadrada { height: auto !important; aspect-ratio: 4 / 5; }
     .t-galeria img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
     .t-galeria img.activa { opacity: 1; }
-    .tg-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(253,248,240,0.9); color: #5a3e2b; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+        .tg-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(253,248,240,0.9); color: #5a3e2b; font-size: 1.4rem; line-height: 1; cursor: pointer; }
     .tg-prev { left: 0.6rem; } .tg-next { right: 0.6rem; }
-    .tg-dots { position: absolute; bottom: 0.6rem; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
-    .tg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.6); }
-    .tg-dots span.on { background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
+    .tg-dots { position: absolute; bottom: 0.6rem; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 3; background: rgba(90,58,26,0.6); padding: 6px 10px; border-radius: 14px; }
+    .tg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.45); }
+    .tg-dots span.on { background: #fff; }
     .products-grid .product-img > img { height:100%; object-fit:cover; max-height:none; }
     .personalizable-badge { position:absolute; top:0.8rem; left:0.8rem; background:var(--mint-dark); color:#fff; font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.3rem 0.75rem; border-radius:20px; }
     .price-row { display:flex; justify-content:space-between; align-items:baseline; font-size:0.82rem; color:var(--text-mid); padding:0.25rem 0; border-bottom:1px dashed var(--wood-light); }
@@ -250,15 +250,17 @@
         <img class="activa" src="images/adorno-primera-navidad.jpg" alt="Adorno navideño Mi primera Navidad con toque de color pintado a mano y cuerda verde y roja">
         <img src="images/adorno-primera-navidad-natural-cat.jpg" alt="Adorno Mi primera Navidad en versión natural, sin color, en catalán, con cuerda de yute" loading="lazy">
         <img src="images/adorno-primera-navidad-natural-cast.jpg" alt="Adorno Mi primera Navidad en versión natural, sin color, en castellano, con cuerda de yute" loading="lazy">
+        <img src="images/adorno-primera-navidad-arbol.jpg" alt="Adorno de árbol de Navidad de madera con el nombre del bebé, Mi primera Navidad 2026, colgado del árbol con cuerda verde y roja" loading="lazy">
+        <img src="images/adorno-primera-navidad-bolas.jpg" alt="Dos adornos redondos de madera Mi primera Navidad 2026 con nombre y dibujo grabados, colgados del árbol con cuerda de yute" loading="lazy">
         <span class="personalizable-badge">Edición Navidad</span>
         <button type="button" class="tg-btn tg-prev" aria-label="Foto anterior">‹</button>
         <button type="button" class="tg-btn tg-next" aria-label="Foto siguiente">›</button>
-        <div class="tg-dots"><span class="on"></span><span></span><span></span></div>
+        <div class="tg-dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="product-body">
         <p class="product-cat">Detallitos para bebés · 🎄 Navidad</p>
         <h3>Adorno · Mi primera Navidad</h3>
-        <p class="product-desc">Adorno de madera grabado al láser con una corona de acebo y bayas, el calcetín navideño y la frase «Mi primera Navidad». Con el nombre del bebé y el año, y un lazo de cuerda para colgarlo en el árbol, de yute o de hilo verde y rojo, a tu elección. Puedes pedirlo en tono natural o con un toque de color pintado a mano. Un recuerdo para guardar año tras año.</p>
+        <p class="product-desc">Adorno de madera grabado al láser, en forma de bola redonda o de arbolito de Navidad, con la frase «Mi primera Navidad», el nombre del bebé y el año, y un lazo de cuerda para colgarlo en el árbol, de yute o de hilo verde y rojo, a tu elección. Puedes pedirlo en tono natural o con un toque de color pintado a mano. Un recuerdo para guardar año tras año.</p>
         <div class="price-block">
           <div class="price-row"><span>1–5 unidades</span><span class="amount">12 € / u</span></div>
           <div class="price-row"><span>6 unidades o más</span><span class="amount">10 € / u</span></div>
@@ -278,6 +280,13 @@
             <select class="opt-input" id="adorno-idioma">
               <option value="Castellano · Mi primera Navidad">Castellano · «Mi primera Navidad»</option>
               <option value="Català · El meu primer Nadal">Català · «El meu primer Nadal»</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">¿Qué forma prefieres?</label>
+            <select class="opt-input" id="adorno-forma">
+              <option value="Bola redonda">Bola redonda</option>
+              <option value="Árbol de Navidad">Árbol de Navidad</option>
             </select>
           </div>
           <div class="opt-row">
@@ -325,22 +334,103 @@
       </div>
     </div>
 
+    <!-- Adorno Mi primera Navidad calado -->
+    <div class="product-card fade-in" id="adorno-calado">
+      <div class="product-img t-galeria t-gal-cuadrada">
+        <img class="activa" src="images/adorno-primera-navidad-calado.jpg" alt="Adorno de madera Mi primera Navidad con la frase calada en la propia madera, nombre del bebé grabado y cuerda verde y roja">
+        <span class="personalizable-badge">Nuevo · Edición Navidad</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Detallitos para bebés · 🎄 Navidad</p>
+        <h3>Adorno · Mi primera Navidad calado</h3>
+        <p class="product-desc">Adorno de madera con la frase «Mi primera Navidad» calada, cortada en la propia madera, y el nombre del bebé grabado al láser, con estrellas, muñeco de jengibre y copo de nieve. Lleva un lazo de cuerda para colgarlo en el árbol, de hilo verde y rojo o de yute, a tu elección. Un recuerdo diferente para guardar año tras año.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Por unidad</span><span class="amount">18 €</span></div>
+          <p class="price-note">✦ IVA incluido · Nombre del bebé sin suplemento · El diseño lleva la frase cortada en la propia madera, por eso su precio es distinto al del adorno grabado</p>
+        </div>
+        <button class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="price-alert">✦ Antes de grabarlo, te envío una propuesta digital del diseño para que me confirmes que es tal y como lo quieres.</div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">Cantidad:</label>
+            <input type="number" id="calado-qty" class="opt-input" min="1" value="1" oninput="updateCalado()">
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">¿Qué estilo de cuerda prefieres?</label>
+            <select class="opt-input" id="calado-cuerda">
+              <option value="Cuerda verde y roja">Cuerda verde y roja</option>
+              <option value="Yute">Yute</option>
+            </select>
+          </div>
+          <div class="opt-row" id="calado-mismo-wrap" style="display:none;">
+            <label class="opt-label">¿Todos los adornos son para el mismo bebé?</label>
+            <select class="opt-input" id="calado-mismo" onchange="updateCalado()">
+              <option value="si">Sí, el mismo bebé</option>
+              <option value="no">No, cada adorno para un bebé distinto</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">Nombre del bebé (sin suplemento)</label>
+            <div id="calado-nombres"></div>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="calado-total">18 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addCartCalado()">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20el%20adorno%20Mi%20primera%20Navidad%20calado" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Adorno Soy hermano/a -->
+    <div class="product-card fade-in" id="adorno-hermanos">
+      <div class="product-img t-galeria t-gal-cuadrada">
+        <img class="activa" src="images/adorno-hermana-mayor.jpg" alt="Adorno de madera en forma de árbol de Navidad con un pingüino, el nombre Martina y la frase Soy hermana mayor 2026, con cuerda verde y roja">
+        <span class="personalizable-badge">Nuevo · Edición Navidad</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Detallitos para bebés · 🎄 Navidad</p>
+        <h3>Adorno · Soy hermano/a</h3>
+        <p class="product-desc">Adorno de madera en forma de árbol de Navidad, grabado al láser con un pingüino, el nombre y la frase que elijas: «Soy hermana mayor», «Soy hermano mayor», «Soy hermana pequeña» o «Soy hermano pequeño», con el año 2026. Un detalle para que los hermanos también tengan su sitio en el árbol. Con lazo de cuerda verde y roja o de yute, a tu elección. Si pides varios, cada adorno puede llevar su propia frase y su propio nombre.</p>
+        <div class="price-block">
+          <div class="price-row"><span>1–5 unidades</span><span class="amount">12 € / u</span></div>
+          <div class="price-row"><span>6 unidades o más</span><span class="amount">10 € / u</span></div>
+          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Cada adorno con su frase y su nombre</p>
+        </div>
+        <button class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="price-alert">✦ Antes de grabarlo, te envío una propuesta digital del diseño para que me confirmes que es tal y como lo quieres.</div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">Cantidad de adornos:</label>
+            <input type="number" id="herm-qty" class="opt-input" min="1" value="1" oninput="updateHermanos()">
+            <p class="price-note" id="herm-tramo" style="margin-top:0.3rem;">1–5 unidades: 12 €/u</p>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">¿Qué estilo de cuerda prefieres?</label>
+            <select class="opt-input" id="herm-cuerda">
+              <option value="Cuerda verde y roja">Cuerda verde y roja</option>
+              <option value="Yute">Yute</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">Frase y nombre de cada adorno (sin suplemento)</label>
+            <div id="herm-filas"></div>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="herm-total">12 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addCartHermanos()">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20el%20adorno%20Soy%20hermano%2Fa" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+        </div></div>
+      </div>
+    </div>
+
     <!-- Placa de nacimiento -->
     <div class="product-card fade-in">
-      <div class="product-img" style="position:relative; height:250px;">
-        <div class="mini-carousel">
-          <div class="mini-track" id="placaNacTrack">
-            <img src="images/nacimiento.jpg" alt="Placa de nacimiento" onclick="openLightbox(this.src)">
-            <img src="images/placa-nacimiento-rio.jpg" alt="Placa de nacimiento Río con nombre y estrellas en azul claro que brilla en la oscuridad" onclick="openLightbox(this.src)">
-          </div>
-          <button class="mc-btn mc-prev" onclick="movePlacaNac(-1)">‹</button>
-          <button class="mc-btn mc-next" onclick="movePlacaNac(1)">›</button>
-          <div class="mc-dots">
-            <div class="mc-dot active" onclick="goPlacaNac(0)"></div>
-            <div class="mc-dot" onclick="goPlacaNac(1)"></div>
-          </div>
-        </div>
+      <div class="product-img" onclick="openLightbox('images/nacimiento.jpg')">
+        <img src="images/nacimiento.jpg" alt="Placa nacimiento">
         <span class="personalizable-badge">Personalizable</span>
+        <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
         <p class="product-cat">Detallitos para bebés</p>
@@ -364,9 +454,8 @@
           <div class="opt-row"><label class="opt-label">Longitud al nacer</label><input type="text" class="opt-input" id="pnac-m-longitud" placeholder="ej. 50 cm"></div>
           <div class="opt-row">
             <label class="opt-label">Color del nombre y estrellitas en 3D</label>
-            <select class="opt-input" id="pnac-m-color" onchange="if(this.value.indexOf('Azul claro')===0) goPlacaNac(1)">
+            <select class="opt-input" id="pnac-m-color">
               <option value="">Elige color</option>
-              <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
               <option value="Verde menta">Verde menta</option>
               <option value="Blanco">Blanco</option>
               <option value="Negro">Negro</option>
@@ -678,7 +767,6 @@
           <input type="text" id="tAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="ternuraColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
-            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -755,7 +843,6 @@
           <input type="text" id="hAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="huellaColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
-            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -829,7 +916,6 @@
           <input type="text" id="dAltura" class="data-input" placeholder="* Altura al nacer (ej. 50 cm)">
           <select id="tesoroColor" class="data-input" style="margin-bottom:0.4rem;">
             <option value="">* Color del nombre en 3D (obligatorio)</option>
-            <option value="Azul claro (brilla en la oscuridad)">Azul claro ✨ brilla en la oscuridad</option>
             <option value="Verde menta">Verde menta</option>
             <option value="Blanco">Blanco</option>
             <option value="Negro">Negro</option>
@@ -966,15 +1052,50 @@
     addToCart({ id: prefix + '-' + Date.now(), name: baseName, price, options: vals });
   }
 
-  document.addEventListener('click', function (e) {
-    var g = e.target.closest && e.target.closest('.t-galeria'); if (!g) return;
-    var imgs = g.querySelectorAll('img'), dots = g.querySelectorAll('.tg-dots span'), i = 0;
-    imgs.forEach(function (im, k) { if (im.classList.contains('activa')) i = k; });
-    var btn = e.target.closest('.tg-btn');
-    if (!btn) { openLightbox(imgs[i].getAttribute('src')); return; }
-    var n = (i + (btn.classList.contains('tg-next') ? 1 : -1) + imgs.length) % imgs.length;
+  function galeriaOk(im) { return !im.__roto && !(im.complete && im.naturalWidth === 0); }
+  document.addEventListener('error', function (e) {   // si una foto no carga, se salta (no se enseña el texto alternativo)
+    var im = e.target; if (!im || im.tagName !== 'IMG' || !im.closest('.t-galeria')) return;
+    im.__roto = true;
+    var g = im.closest('.t-galeria'), imgs = Array.prototype.slice.call(g.querySelectorAll('img')), k = imgs.indexOf(im), d = g.querySelectorAll('.tg-dots span')[k];
+    if (d) d.style.display = 'none';
+    if (im.classList.contains('activa')) galeriaPaso(g, 1);
+  }, true);
+  function galeriaIr(g, n) {
+    var imgs = g.querySelectorAll('img'), dots = g.querySelectorAll('.tg-dots span');
+    if (n < 0 || n >= imgs.length || !galeriaOk(imgs[n])) return;
     imgs.forEach(function (im, k) { im.classList.toggle('activa', k === n); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === n); });
+  }
+  function galeriaActual(g) { var i = 0; g.querySelectorAll('img').forEach(function (im, k) { if (im.classList.contains('activa')) i = k; }); return i; }
+  function galeriaPaso(g, dir) {   // siguiente / anterior foto que sí carga
+    var imgs = g.querySelectorAll('img'), total = imgs.length, i = galeriaActual(g);
+    for (var t = 0; t < total; t++) {
+      i = (i + dir + total) % total;
+      if (galeriaOk(imgs[i])) { galeriaIr(g, i); return; }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('.t-galeria'); if (!g) return;
+    var btn = e.target.closest('.tg-btn');
+    if (!btn) { if (g.__swiped) { g.__swiped = false; return; } openLightbox(g.querySelectorAll('img')[galeriaActual(g)].getAttribute('src')); return; }
+    galeriaPaso(g, btn.classList.contains('tg-next') ? 1 : -1);
+  });
+  // deslizar con el dedo en el móvil
+  (function () {
+    var x0 = null, g0 = null;
+    document.addEventListener('touchstart', function (e) { g0 = e.target.closest && e.target.closest('.t-galeria'); x0 = g0 ? e.touches[0].clientX : null; }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (x0 === null || !g0) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { g0.__swiped = true; galeriaPaso(g0, dx < 0 ? 1 : -1); }
+      x0 = null; g0 = null;
+    }, { passive: true });
+  })();
+  // al elegir la forma se muestra su foto
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'adorno-forma') return;
+    var card = e.target.closest('.product-card'), g = card && card.querySelector('.t-galeria');
+    if (g) galeriaIr(g, e.target.value === 'Árbol de Navidad' ? 3 : 4);
   });
   function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
   function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
@@ -1061,17 +1182,6 @@
     track.closest('.mini-carousel').querySelectorAll('.mc-dot').forEach((d, j) => d.classList.toggle('active', j === i));
   }
   setInterval(() => moveChupete(1), 3500);
-
-  // Carrusel de la placa de nacimiento
-  let placaNacIdx = 0;
-  function movePlacaNac(dir) { placaNacIdx = (placaNacIdx + dir + 2) % 2; goPlacaNac(placaNacIdx); }
-  function goPlacaNac(i) {
-    placaNacIdx = i;
-    const track = document.getElementById('placaNacTrack');
-    track.style.transform = `translateX(-${i * 100}%)`;
-    track.closest('.mini-carousel').querySelectorAll('.mc-dot').forEach((d, j) => d.classList.toggle('active', j === i));
-  }
-  setInterval(() => movePlacaNac(1), 4000);
 
   // Placa de nacimiento
   function addCartPlacaNac(prefix) {
@@ -1256,6 +1366,86 @@
     document.getElementById('adorno-color-nota').style.display = color ? 'block' : 'none';
     document.getElementById('adorno-total').textContent = ((unit + (otro ? 3 : 0) + (color ? 3 : 0)) * qty) + ' €';
   }
+  // Adorno Mi primera Navidad CALADO (18 € / u)
+  const CALADO_PRECIO = 18;
+  function updateCalado() {
+    const qi = document.getElementById('calado-qty'); if (!qi) return;
+    let qty = parseInt(qi.value) || 1;
+    if (qty < 1) { qty = 1; qi.value = 1; }
+    if (qty > 50) { qty = 50; qi.value = 50; }
+    document.getElementById('calado-mismo-wrap').style.display = qty > 1 ? 'block' : 'none';
+    const mismo = qty > 1 && document.getElementById('calado-mismo').value === 'si';
+    adornoCampos('calado-nombres', mismo ? 1 : qty, 'Nombre del bebé', 'ej. Río');
+    document.getElementById('calado-total').textContent = (CALADO_PRECIO * qty) + ' €';
+  }
+  function addCartCalado() {
+    const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('calado-qty').value) || 1));
+    const mismo = qty > 1 && document.getElementById('calado-mismo').value === 'si';
+    const nombres = Array.from(document.querySelectorAll('#calado-nombres input'));
+    let falta = null;
+    nombres.forEach(function (inp) { if (!inp.value.trim()) { inp.classList.add('field-required'); if (!falta) falta = inp; } });
+    if (falta) {
+      falta.focus();
+      alert(qty > 1 ? 'Por favor rellena todos los nombres (faltan algunos).' : 'Por favor escribe el nombre que quieres grabar.');
+      return;
+    }
+    const cuerda = document.getElementById('calado-cuerda').value;
+    const grupos = {}, orden = [];
+    for (let i = 0; i < qty; i++) {
+      const n = nombres[mismo ? 0 : i].value.trim().replace(/\s+/g, ' ');
+      if (!grupos[n]) { grupos[n] = { n: n, qty: 0 }; orden.push(n); }
+      grupos[n].qty++;
+    }
+    orden.forEach(function (k, idx) {
+      const g = grupos[k];
+      addToCart({ id: 'adorno-calado-' + Date.now() + '-' + idx, name: 'Adorno · Mi primera Navidad calado', price: CALADO_PRECIO, qty: g.qty,
+        peso: 20, options: { 'Diseño': 'Calado (frase cortada en la madera)', 'Estilo de cuerda': cuerda, 'Año grabado': '2026', 'Nombre del bebé': g.n } });
+    });
+  }
+  // Adorno «Soy hermano/a»: cada adorno con su frase y su nombre · 12 € (1–5) · 10 € (6 o más)
+  const HERM_FRASES = ['Soy hermana mayor', 'Soy hermano mayor', 'Soy hermana pequeña', 'Soy hermano pequeño'];
+  function hermanosPrecio(q) { return q >= 6 ? 10 : 12; }
+  function updateHermanos() {
+    const qi = document.getElementById('herm-qty'); if (!qi) return;
+    let qty = parseInt(qi.value) || 1;
+    if (qty < 1) { qty = 1; qi.value = 1; }
+    if (qty > 50) { qty = 50; qi.value = 50; }
+    document.getElementById('herm-tramo').textContent = qty >= 6 ? '6 unidades o más: 10 €/u (descuento aplicado)' : '1–5 unidades: 12 €/u';
+    const cont = document.getElementById('herm-filas');
+    const previos = Array.from(cont.querySelectorAll('.herm-fila')).map(function (f) { return { frase: f.querySelector('select').value, nombre: f.querySelector('input').value }; });
+    cont.innerHTML = '';
+    for (let i = 0; i < qty; i++) {
+      const fila = document.createElement('div'); fila.className = 'herm-fila'; fila.style.cssText = 'margin-bottom:0.7rem;';
+      if (qty > 1) { const t = document.createElement('p'); t.className = 'price-note'; t.style.cssText = 'margin:0 0 0.2rem;font-weight:700;'; t.textContent = 'Adorno ' + (i + 1); fila.appendChild(t); }
+      const sel = document.createElement('select'); sel.className = 'opt-input'; sel.setAttribute('aria-label', 'Frase del adorno ' + (i + 1));
+      HERM_FRASES.forEach(function (f) { const o = document.createElement('option'); o.value = f; o.textContent = '«' + f + '»'; sel.appendChild(o); });
+      const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'opt-input'; inp.maxLength = 40; inp.style.marginTop = '0.35rem';
+      inp.placeholder = 'Nombre · ej. Martina'; inp.setAttribute('aria-label', 'Nombre del adorno ' + (i + 1));
+      inp.addEventListener('input', function () { this.classList.remove('field-required'); });
+      if (previos[i]) { sel.value = previos[i].frase; inp.value = previos[i].nombre; }
+      fila.appendChild(sel); fila.appendChild(inp); cont.appendChild(fila);
+    }
+    document.getElementById('herm-total').textContent = (hermanosPrecio(qty) * qty) + ' €';
+  }
+  function addCartHermanos() {
+    const filas = Array.from(document.querySelectorAll('#herm-filas .herm-fila'));
+    const qty = filas.length; if (!qty) return;
+    let falta = null;
+    filas.forEach(function (f) { const inp = f.querySelector('input'); if (!inp.value.trim()) { inp.classList.add('field-required'); if (!falta) falta = inp; } });
+    if (falta) { falta.focus(); alert(qty > 1 ? 'Por favor rellena el nombre de todos los adornos (faltan algunos).' : 'Por favor escribe el nombre que quieres grabar.'); return; }
+    const cuerda = document.getElementById('herm-cuerda').value, precio = hermanosPrecio(qty);
+    const grupos = {}, orden = [];
+    filas.forEach(function (f) {
+      const frase = f.querySelector('select').value, n = f.querySelector('input').value.trim().replace(/\s+/g, ' '), k = frase + '|' + n;
+      if (!grupos[k]) { grupos[k] = { frase: frase, n: n, qty: 0 }; orden.push(k); }
+      grupos[k].qty++;
+    });
+    orden.forEach(function (k, idx) {
+      const g = grupos[k];
+      addToCart({ id: 'adorno-hermanos-' + Date.now() + '-' + idx, name: 'Adorno · Soy hermano/a', price: precio, qty: g.qty, peso: 20,
+        options: { 'Frase': g.frase, 'Nombre grabado': g.n, 'Forma': 'Árbol de Navidad', 'Dibujo': 'Pingüino', 'Estilo de cuerda': cuerda, 'Año grabado': '2026' } });
+    });
+  }
   function addCartAdorno() {
     const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('adorno-qty').value) || 1));
     const otro = document.getElementById('adorno-otrolado').value === 'si';
@@ -1271,6 +1461,7 @@
     }
     const idioma = document.getElementById('adorno-idioma').value;
     const cuerda = document.getElementById('adorno-cuerda').value;
+    const forma = document.getElementById('adorno-forma').value;
     const color = document.getElementById('adorno-color').value === 'si';
     const precio = adornoPrecio(qty) + (otro ? 3 : 0) + (color ? 3 : 0);   // el tramo de precio lo marca el total de adornos del pedido
     const grupos = {}, orden = [];
@@ -1283,7 +1474,7 @@
     }
     orden.forEach(function (k, idx) {
       const g = grupos[k];
-      const opts = { 'Frase': idioma, 'Estilo de cuerda': cuerda, 'Año grabado': '2026', 'Nombre del bebé': g.n };
+      const opts = { 'Frase': idioma, 'Forma': forma, 'Estilo de cuerda': cuerda, 'Año grabado': '2026', 'Nombre del bebé': g.n };
       if (otro) opts['Otro lado (a quién va dirigido) · +3 €/u'] = g.d;
       if (color) opts['Toque de color pintado a mano · +3 €/u'] = 'Sí (te escribiré para acordar los colores)';
       addToCart({ id: 'adorno-navidad-' + Date.now() + '-' + idx, name: 'Adorno · Mi primera Navidad', price: precio, qty: g.qty, peso: 20, options: opts });
@@ -1291,6 +1482,8 @@
   }
 
   updateAdorno();
+  updateCalado();
+  updateHermanos();
 
   // Apertura directa desde el menú de la portada (#nacimiento, #detalles) y desde Cositas de Temporada (#adorno-navidad)
   if (location.hash === '#nacimiento') showPage('nacimiento');
