@@ -172,6 +172,7 @@
     .btn-invierno:hover { background: var(--invierno) !important; }
     .edicion-tag { display: inline-block; align-self: flex-start; background: #f8e6e6; color: var(--invierno); border: 1px solid #e3b9bb; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 20px; }
     .cinta { position: absolute; top: 30px; right: -50px; z-index: 3; width: 210px; transform: rotate(45deg); text-align: center; padding: 0.38rem 0; border-top: 1.5px dashed rgba(255,255,255,0.65); border-bottom: 1.5px dashed rgba(255,255,255,0.65); box-shadow: 0 3px 10px rgba(0,0,0,0.3); pointer-events: none; }
+    .stock-alert { background: #fbeedd; border: 1.5px solid #e3b98a; border-radius: 10px; padding: 0.55rem 0.8rem; margin: 0.6rem 0; font-size: 0.8rem; color: #8a4b12; line-height: 1.5; font-weight: 600; text-align: center; }
     .cinta-prox { background: var(--invierno); }
     .cinta-prox .cinta-title { font-size: 0.76rem; }
     .cinta-title { display: block; font-family: 'Playfair Display', serif; font-size: 0.85rem; font-weight: 700; color: #fff; line-height: 1.15; }
@@ -222,7 +223,7 @@
       <div class="product-img" onclick="openLightbox('images/tabla_invierno.jpg')">
         <img src="images/tabla_invierno.jpg" alt="Navidad">
         <span class="invierno-badge">🌲 Navidad</span>
-        <div class="cinta cinta-prox"><span class="cinta-title">Reserva ya la tuya</span></div>
+        <div class="cinta cinta-prox"><span class="cinta-title" data-stock-label="tabla-invierno">Últimas 5 unidades</span></div>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
@@ -235,6 +236,7 @@
           <div class="price-row"><span>Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
           <p class="price-note">✦ IVA incluido · Precio por unidad</p>
         </div>
+        <div class="stock-alert">✦ Quedan solo <span data-stock-n="tabla-invierno">5</span> unidades de esta tabla</div>
         <button class="btn-personalize" data-abrir="Añadir dedicatoria " data-cerrar="Ocultar dedicatoria " onclick="togglePersonalize(this)">Añadir dedicatoria <span class="chev">▾</span></button>
         <div class="product-collapsible"><div>
         <div class="product-options">

@@ -20,8 +20,9 @@
   // 0 = agotado (no se puede añadir). Para cambiar las unidades que quedan, toca solo el número.
   // El id es el que lleva el producto en su botón «Añadir al carrito».
   const STOCK_LIMITE = {
-    'tabla-mar': 3,
-    'tabla-otono': 3,
+    'tabla-mar': 2,
+    'tabla-otono': 2,
+    'tabla-invierno': 5,
     'collar-luna-negra': 0
   };
   window.STOCK_LIMITE = STOCK_LIMITE;
