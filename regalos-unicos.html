@@ -2493,7 +2493,7 @@
     const precio = pitarrasPrecio(total);
     document.getElementById('pitarras-total').textContent = (total * precio) + ' €';
     document.getElementById('pitarras-resumen').textContent = total === 0 ? 'Elige al menos una pieza.'
-      : total + (total === 1 ? ' pieza' : ' piezas') + ' × ' + precio + ' €';
+      : total + (total === 1 ? ' pieza' : ' piezas') + ' × ' + precio + ' € (tramo de ' + (total >= 10 ? '10 o más piezas' : (total >= 3 ? '3 a 9 piezas' : '1 a 2 piezas')) + ')';
   }
   function addCartPitarras() {
     const reparto = pitarrasReparto();

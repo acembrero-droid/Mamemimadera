@@ -254,7 +254,7 @@
     var r = reparto(), n = total(r), p = precio(n);
     document.getElementById('pit-total').textContent = (n * p) + ' €';
     document.getElementById('pit-resumen').textContent = n === 0 ? 'Elige al menos una pieza.'
-      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' €';
+      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' € (tramo de ' + (n >= 10 ? '10 o más piezas' : (n >= 3 ? '3 a 9 piezas' : '1 a 2 piezas')) + ')';
     msg.textContent = '';
   }
   sels.forEach(function (s) { s.addEventListener('change', pintar); });
