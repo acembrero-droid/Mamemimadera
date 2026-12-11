@@ -88,6 +88,7 @@ window.REGALOS = {
     "Disco · Baides está en mi corazón": {"para": ["casa"], "tipo": "discos", "tec": ["madera"], "etiqueta": "Edición Mamemi · Discos", "palabras": "baides girasol pueblo recuerdo"},
     "Caja de vino personalizada": {"para": ["cumple", "casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "vino botella regalo anfitriones"},
     "Discos grabados en madera": {"para": ["casa", "cumple"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "posavasos discos mesa"},
+    "Pitarras en vuelo · Juego de 3": {"para": ["casa"], "tipo": "decoracion", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "pitarra pitarras becada chocha agachadiza pajaro pajaros aves vuelo caza monte decoracion pared colgar"},
     "Abrebotellas de bambú magnético": {"para": ["casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Bambú · grabado láser", "palabras": "abrebotellas cocina nevera"},
     "Disco · Sant Jordi 2026": {"para": ["lectores", "cumple"], "tipo": "discos", "tec": ["madera"], "etiqueta": "Edición Mamemi · Discos", "palabras": "sant jordi libro rosa dragon"}
   }
