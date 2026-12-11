@@ -34,7 +34,8 @@
     .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mint-dark); text-align: center; margin-bottom: 0.5rem; }
     .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--wood-deep); text-align: center; margin-bottom: 0.5rem; }
     .cat-divider { width: 50px; height: 2px; background: var(--wood-mid); margin: 0.6rem auto 2.5rem; border-radius: 2px; }
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+    .cat-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+    .cat-grid .cat-card { flex: 0 1 280px; }
     .cat-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 20px var(--shadow); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: block; }
     .cat-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px var(--shadow); }
     .cat-card .img-wrap { width: 100%; height: 280px; overflow: hidden; }
@@ -113,6 +114,7 @@
       .nav-cta { padding: 0.45rem 0.8rem !important; font-size: 0.68rem !important; }
       .cart-btn { padding: 0.45rem 0.8rem; font-size: 0.68rem; }
       .cat-grid, .products-grid, .cs-grid { grid-template-columns: 1fr; }
+      .cat-grid .cat-card { flex: 1 1 100%; }
       footer { flex-direction: column; text-align: center; }
     }
     @media (max-width: 380px) { .nav-back { display: none; } }
@@ -189,6 +191,7 @@
   </style>
   <link rel="icon" type="image/png" href="/images/favicon-mamemi.png">
   <link rel="apple-touch-icon" href="/images/favicon-mamemi.png">
+<link rel="stylesheet" href="mamemi-fotos.css?v=20261211a">
 </head>
 <body>
 <nav>
@@ -221,10 +224,10 @@
       </div>
     </a>
     <a class="cat-card fade-in" onclick="showPage('tablas-grabadas'); return false;" href="#">
-      <div class="img-wrap"><img src="images/tabla-arbol-grabado.jpg" alt="Tabla de cocina con árbol grabado al láser" style="object-position:center 60%;"></div>
+      <div class="img-wrap"><img src="images/tablas-grabadas-portada.jpg" alt="Tabla de cocina de madera con árbol grabado al láser, colgada en una pared de piedra" style="object-position:center 55%;"></div>
       <div class="cat-info">
         <h3>Tablas grabadas al láser</h3>
-        <p>Dibujos grabados · Dedicatoria opcional</p>
+        <p>Árbol · Ciervo · Dedicatoria opcional</p>
         <span class="cat-arrow">Ver más →</span>
       </div>
     </a>
@@ -461,6 +464,45 @@
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20%C3%81rbol%20grabada%20al%20l%C3%A1ser" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
+    <div class="product-card invierno fade-in" id="tabla-ciervo">
+      <div class="product-img" onclick="openLightbox('images/tabla-ciervo-navidad.jpg')">
+        <img src="images/tabla-ciervo-navidad.jpg" alt="Tabla de cocina con un ciervo grabado al láser, cuerda de yute con abalorios de madera y decoración navideña" style="object-position:center 62%;">
+        <span class="invierno-badge">🦌 Navidad</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Tablas de cocina</p>
+        <span class="edicion-tag">🎄 Edición Especial Navidad</span>
+        <h3>Tabla de cocina · Ciervo</h3>
+        <p class="product-desc">Tabla de presentación en madera de alta calidad con un ciervo grabado al láser, un guiño a los renos de Navidad en su versión ibérica. La madera está hidratada por ambas caras con aceite de calidad mineral. Lleva una decoración de cuerda de yute con abalorios de madera, para colgarla o para regalarla tal cual.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">29 € / u</span></div>
+          <div class="price-row"><span>Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+          <p class="price-note">✦ IVA incluido · Precio por unidad</p>
+        </div>
+        <button class="btn-personalize" data-abrir="Añadir dedicatoria " data-cerrar="Ocultar dedicatoria " onclick="togglePersonalize(this)">Añadir dedicatoria <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">¿Quieres añadir una dedicatoria en la tabla?</label>
+            <select id="opt-tabla-ciervo-dedicatoria" class="opt-input" onchange="updateTablaDedicatoria('ciervo')">
+              <option value="no">No</option>
+              <option value="si">Sí (+5 €)</option>
+            </select>
+          </div>
+          <div id="tabla-ciervo-dedicatoria-wrap" class="opt-row" style="display:none;">
+            <label class="opt-label">Texto de la dedicatoria (máx. 20 palabras)</label>
+            <textarea id="opt-tabla-ciervo-texto" class="opt-input" rows="2" placeholder="ej. Para los mejores anfitriones, con todo nuestro cariño..." oninput="tablaWordCount('ciervo')"></textarea>
+            <p class="opt-counter" id="tabla-ciervo-counter">0 / 20 palabras</p>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="opt-tabla-ciervo-total">29 €</strong></div>
+        </div>
+        </div></div>
+        <button class="btn-add-cart" onclick="addCartTabla('ciervo')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20Ciervo" class="btn-contact btn-invierno" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+
+      </div>
+    </div>
   </div>
   <p class="t-aviso-madera">✦ Cada pieza es única: al trabajar con madera natural, los tonos y las vetas pueden variar ligeramente respecto a las fotos ✦</p>
 </div>
@@ -601,7 +643,7 @@
   // Apertura directa desde el menú de la portada: #tablas, #mesa, #abrepared (y #tabla-navidad abre la tabla de Navidad)
   (function () {
     const h = location.hash.replace('#', '');
-    const mapa = { tablas: 'mar-montana', 'tablas-grabadas': 'tablas-grabadas', 'tabla-arbol': 'tablas-grabadas', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared' };
+    const mapa = { tablas: 'mar-montana', 'tablas-grabadas': 'tablas-grabadas', 'tabla-arbol': 'tablas-grabadas', 'tabla-ciervo': 'tablas-grabadas', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared' };
     if (!mapa[h]) return;
     showPage(mapa[h]);
     if (h === 'tabla-navidad') setTimeout(function () { const el = document.getElementById('tabla-navidad'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
@@ -667,6 +709,7 @@
     montana: { id: 'tabla-montana', name: 'Tabla de cocina · Montaña', price: 32, peso: 680 },
     otono: { id: 'tabla-otono', name: 'Tabla de cocina · Otoño', price: 32, peso: 680 },
     invierno: { id: 'tabla-invierno', name: 'Tabla de cocina · Navidad', price: 32, peso: 680 },
+    ciervo: { id: 'tabla-ciervo', name: 'Tabla de cocina · Ciervo', price: 29, peso: 680 },
     arbol: { id: 'tabla-arbol', name: 'Tabla de cocina · Árbol (grabada al láser)', price: 29, peso: 680 }
   };
   function tablaWordCount(tipo) {

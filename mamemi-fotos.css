@@ -1,0 +1,18 @@
+/* ═══ Mismo formato de foto en todas las fichas de producto (4:5 vertical) ═══
+   Se carga al final del <head> de cada página de productos. Para cambiar el formato en toda la web,
+   toca solo la proporción «4 / 5» de este archivo. */
+.products-grid, .t-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 380px)); justify-content: center; max-width: 1240px; margin-left: auto; margin-right: auto; }
+@media (max-width: 700px) { .products-grid, .t-grid { grid-template-columns: 1fr; } }
+
+.products-grid .product-card .product-img,
+.products-grid .product-card .am-car,
+.t-grid .product-card .product-img,
+.t-grid .product-card .am-car { height: auto !important; aspect-ratio: 4 / 5 !important; position: relative; overflow: hidden; }
+.products-grid .product-card .product-img > img,
+.t-grid .product-card .product-img > img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.product-card .product-img.t-galeria > img { opacity: 0; }
+.product-card .product-img.t-galeria > img.activa { opacity: 1; }
+
+/* carruseles que van fuera del recuadro de foto (tablas Mar, servilleteros…) */
+.products-grid .product-card .carousel, .t-grid .product-card .carousel { height: auto; aspect-ratio: 4 / 5; }
+.products-grid .product-card .carousel-slide, .t-grid .product-card .carousel-slide { height: 100%; }

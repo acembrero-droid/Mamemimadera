@@ -135,7 +135,7 @@
     .data-input.error { border-color: #e74c3c !important; background: #fff5f5; }
 
     /* ── Productos personalizables (Detallitos para bebés) ── */
-    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:1.8rem; align-items:start; max-width:1240px; margin:0 auto; }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,380px)); justify-content:center; gap:1.8rem; align-items:start; max-width:1240px; margin:0 auto; }
     .products-grid .product-img { height:auto !important; aspect-ratio:4 / 5; }
     .products-grid .product-img .mini-carousel, .products-grid .product-img .mini-track { height:100%; }
     .products-grid .product-img .mini-track img { height:100%; }
@@ -162,6 +162,9 @@
     .product-collapsible { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 0.4s ease, opacity 0.3s ease; }
     .product-collapsible > div { overflow:hidden; }
     .product-card.expanded .product-collapsible { grid-template-rows:1fr; opacity:1; }
+    .pack-wrap { max-width:380px; margin:0 auto; }
+    .pack-wrap .product-img { height:auto !important; aspect-ratio:4 / 5; position:relative; overflow:hidden; }
+    .pack-wrap .product-img > img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:cover; }
     .mini-carousel { position:relative; width:100%; overflow:hidden; }
     .mini-track { display:flex; transition:transform 0.4s ease; }
     .mini-track img { width:100%; height:250px; max-height:none; object-fit:cover; flex-shrink:0; cursor:zoom-in; }
@@ -170,7 +173,7 @@
     .mc-dots { position:absolute; bottom:0.5rem; left:50%; transform:translateX(-50%); display:flex; gap:0.35rem; }
     .mc-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.6); cursor:pointer; }
     .mc-dot.active { background:#fff; }
-    @media (max-width:640px) { .products-grid { grid-template-columns:1fr; } }
+    @media (max-width:700px) { .products-grid { grid-template-columns:1fr; } }
   </style>
   <link rel="icon" type="image/png" href="/images/favicon-mamemi.png">
   <link rel="apple-touch-icon" href="/images/favicon-mamemi.png">
@@ -723,7 +726,7 @@
 <!-- ── PACK TERNURA ── -->
 <div class="product-page" id="page-ternura">
   <button class="back-btn" onclick="backToNacimiento()">← Volver a Mis Primeros Mimos</button>
-  <div style="max-width:700px;margin:0 auto;">
+  <div class="pack-wrap">
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/pack_lucia.jpg')">
         <img src="images/pack_lucia.jpg" alt="Pack Ternura cesta mimbre">
@@ -795,7 +798,7 @@
 <!-- ── PACK HUELLA ── -->
 <div class="product-page" id="page-huella">
   <button class="back-btn" onclick="backToNacimiento()">← Volver a Mis Primeros Mimos</button>
-  <div style="max-width:700px;margin:0 auto;">
+  <div class="pack-wrap">
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/pack_aroa.jpg')">
         <img src="images/pack_aroa.jpg" alt="Pack Huella caja bambú">
@@ -871,7 +874,7 @@
 <!-- ── PACK TESORO ── -->
 <div class="product-page" id="page-tesoro">
   <button class="back-btn" onclick="backToNacimiento()">← Volver a Mis Primeros Mimos</button>
-  <div style="max-width:700px;margin:0 auto;">
+  <div class="pack-wrap">
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/pack_baul.jpg')">
         <img src="images/pack_baul.jpg" alt="Pack Tesoro baúl bambú">
