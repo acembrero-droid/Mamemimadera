@@ -1573,8 +1573,8 @@
       </div>
       <div class="product-body">
         <p class="product-cat">En madera · Decoración</p>
-        <h3>Pitarras en vuelo · Juego de 3</h3>
-        <p class="product-desc">Pitarras grabadas al láser, de unos 20 cm de largo cada una, para colgar en la pared a distintas alturas y simular el vuelo. Cada pieza lleva su enganche para colgar y un acabado con barniz mate. Elige cuántas quieres de cada momento del vuelo: si llevas 3 o más, el precio baja.</p>
+        <h3>Pájaros en vuelo · Pitarra</h3>
+        <p class="product-desc">Pájaros grabados al láser, de unos 20 cm de largo cada uno, para colgar en la pared a distintas alturas y simular el vuelo. Cada pieza lleva su enganche para colgar y un acabado con barniz mate. Esta primera colección es la de la pitarra: elige cuántas quieres de cada momento del vuelo: si llevas 3 o más, el precio baja.</p>
         <div class="price-block">
           <div class="price-row"><span>1–2 piezas</span><span class="amount">15 € / u</span></div>
           <div class="price-row"><span>3 o más piezas (vuelo completo)</span><span class="amount">14 € / u</span></div>
@@ -1589,7 +1589,7 @@
           <div class="opt-price-row"><span>Total:</span><strong id="pitarras-total">0 €</strong></div>
         </div>
         <button class="btn-add-cart" onclick="addCartPitarras()">Añadir al carrito</button>
-        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20las%20pitarras%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20los%20p%C3%A1jaros%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
 <div class="product-card fade-in" id="prod-posavasos">
@@ -1822,7 +1822,7 @@
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="regalos-config.js?v=20261211a"></script>
+<script src="regalos-config.js?v=20261211b"></script>
 <script src="compartir-producto.js?v=20261112a"></script>
 <script>
   function togglePersonalize(btn) {
@@ -2497,9 +2497,9 @@
   function addCartPitarras() {
     const reparto = pitarrasReparto();
     const total = reparto.reduce(function (t, r) { return t + r.n; }, 0);
-    if (total === 0) { alert('Elige al menos una pitarra.'); return; }
+    if (total === 0) { alert('Elige al menos una pieza.'); return; }
     const detalle = reparto.map(function (r) { return r.nombre + ' × ' + r.n; }).join(' · ');
-    addToCart({ id: 'pitarras-vuelo', name: 'Pitarras en vuelo', price: pitarrasPrecio(total), peso: 60, qty: total, options: { 'Piezas': detalle } });
+    addToCart({ id: 'pitarras-vuelo', name: 'Pájaros en vuelo · Pitarra', price: pitarrasPrecio(total), peso: 60, qty: total, options: { 'Piezas': detalle } });
   }
 
   // ── NOMBRE PUERTA ──

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pitarras en vuelo · Esencia de Monte y Tradición</title>
+  <title>Pájaros en vuelo · Esencia de Monte y Tradición</title>
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mamemimadera.es/esencia-pitarras.html">
-  <meta name="description" content="Pitarras de madera grabadas al láser para colgar en la pared y simular el vuelo. Esencia de Monte y Tradición.">
-  <meta property="og:title" content="Pitarras en vuelo · Esencia de Monte y Tradición">
+  <link rel="canonical" href="https://mamemimadera.es/esencia-pajaros.html">
+  <meta name="description" content="Pájaros de madera grabados al láser para colgar en la pared y simular el vuelo. Esencia de Monte y Tradición.">
+  <meta property="og:title" content="Pájaros en vuelo · Esencia de Monte y Tradición">
   <meta property="og:image" content="https://mamemimadera.es/images/esencia-og.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="images/favicon-esencia.png">
@@ -148,21 +148,21 @@
 
 <header class="page-head">
   <a href="esencia-de-monte-y-tradicion.html" class="back">← Volver a la página principal</a>
-  <h1 class="section-title">Pitarras en vuelo</h1>
+  <h1 class="section-title">Pájaros en vuelo</h1>
   <div class="divider"></div>
 </header>
 
 <section id="productos">
   <article class="product horizontal" id="pitarras">
     <div class="product-img">
-      <button type="button" class="zoom-btn" aria-label="Ampliar la foto de las pitarras">
+      <button type="button" class="zoom-btn" aria-label="Ampliar la foto de los pájaros">
         <img src="images/esencia-pitarras.jpg" alt="Tres pitarras de madera grabadas al láser colgadas en una pared a distintas alturas, simulando el vuelo" width="1151" height="864" style="object-position:center 22%;">
         <span class="zoom-hint" aria-hidden="true">🔍 Ampliar</span>
       </button>
     </div>
     <div class="product-info">
-      <h2>Pitarras en vuelo</h2>
-      <p class="product-desc">Tres momentos del vuelo de la pitarra grabados al láser, de unos 20 cm de largo cada uno y con su enganche para colgar. Elige los que quieras y cuélgalos a distintas alturas para simular el vuelo. Acabado con barniz mate.</p>
+      <h2>Pájaros en vuelo · Pitarra</h2>
+      <p class="product-desc">Pájaros grabados al láser que simulan el vuelo. Esta es la colección de la pitarra: tres momentos del vuelo, de unos 20 cm de largo cada uno y con su enganche para colgar. Elige los que quieras y cuélgalos a distintas alturas para simular el vuelo. Acabado con barniz mate.</p>
       <div class="price"><span>15 €</span> <small>por pieza · IVA incluido</small></div>
       <p class="teaser">A partir de 3 piezas, <strong>14 € cada una</strong> (el vuelo completo, una de cada, sale por 42 €).</p>
 
@@ -260,10 +260,10 @@
   sels.forEach(function (s) { s.addEventListener('change', pintar); });
   document.getElementById('btn-pitarras').addEventListener('click', function () {
     var r = reparto(), n = total(r);
-    if (n === 0) { msg.textContent = 'Elige al menos una pitarra.'; return; }
+    if (n === 0) { msg.textContent = 'Elige al menos una pieza.'; return; }
     if (typeof window.addToCart !== 'function') { msg.textContent = 'No se ha podido añadir al carrito. Recarga la página e inténtalo de nuevo.'; return; }
     var detalle = r.map(function (x) { return x.nombre + ' × ' + x.n; }).join(' · ');
-    window.addToCart({ id: 'esencia-pitarras', name: 'Esencia · Pitarras en vuelo', price: precio(n), peso: 60, qty: n, options: { 'Piezas': detalle } });
+    window.addToCart({ id: 'esencia-pitarras', name: 'Esencia · Pájaros en vuelo · Pitarra', price: precio(n), peso: 60, qty: n, options: { 'Piezas': detalle } });
     msg.textContent = '';
   });
 })();
@@ -289,7 +289,7 @@
 </script>
 <script src="carrito.js?v=20261211a"></script>
 <script>
-if (window.setupGiftCard) setupGiftCard({ boton: 'btn-pitarras', check: 'tarjeta-chk-pitarras', texto: 'tarjeta-texto-pitarras', para: 'tarjeta-para-pitarras', extra: 'tarjeta-extra-pitarras', msg: 'msg-pitarras', nombre: 'Pitarras en vuelo' });
+if (window.setupGiftCard) setupGiftCard({ boton: 'btn-pitarras', check: 'tarjeta-chk-pitarras', texto: 'tarjeta-texto-pitarras', para: 'tarjeta-para-pitarras', extra: 'tarjeta-extra-pitarras', msg: 'msg-pitarras', nombre: 'Pájaros en vuelo · Pitarra' });
 </script>
 </body>
 </html>
