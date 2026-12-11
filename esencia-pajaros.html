@@ -254,7 +254,7 @@
     var r = reparto(), n = total(r), p = precio(n);
     document.getElementById('pit-total').textContent = (n * p) + ' €';
     document.getElementById('pit-resumen').textContent = n === 0 ? 'Elige al menos una pieza.'
-      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' €' + (n >= 10 ? ' · precio por cantidad' : (n >= 3 ? ' · precio de vuelo completo · con 10 o más, 12 € cada una' : ' · con 3 o más piezas, 14 € cada una'));
+      : n + (n === 1 ? ' pieza' : ' piezas') + ' × ' + p + ' €';
     msg.textContent = '';
   }
   sels.forEach(function (s) { s.addEventListener('change', pintar); });
