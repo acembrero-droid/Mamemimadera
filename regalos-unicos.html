@@ -1574,35 +1574,19 @@
       <div class="product-body">
         <p class="product-cat">En madera · Decoración</p>
         <h3>Pitarras en vuelo · Juego de 3</h3>
-        <p class="product-desc">Tres pitarras grabadas al láser, de unos 20 cm de largo cada una, pensadas para colgar en la pared a distintas alturas y simular el vuelo. Cada pieza lleva su enganche para colgar y un acabado con barniz mate. Puedes llevarte el juego completo o el pájaro que más te guste.</p>
+        <p class="product-desc">Pitarras grabadas al láser, de unos 20 cm de largo cada una, para colgar en la pared a distintas alturas y simular el vuelo. Cada pieza lleva su enganche para colgar y un acabado con barniz mate. Elige cuántas quieres de cada momento del vuelo: si llevas 3 o más, el precio baja.</p>
         <div class="price-block">
-          <div class="price-row"><span>Juego de 3 pitarras</span><span class="amount">42 €</span></div>
-          <div class="price-row"><span>Pitarra suelta</span><span class="amount">15 €</span></div>
-          <p class="price-note">✦ IVA incluido · Cada pieza mide unos 20 cm de largo</p>
+          <div class="price-row"><span>1–2 piezas</span><span class="amount">15 € / u</span></div>
+          <div class="price-row"><span>3 o más piezas (vuelo completo)</span><span class="amount">14 € / u</span></div>
+          <p class="price-note">✦ IVA incluido · El juego de las 3 piezas sale por 42 € · Cada pieza mide unos 20 cm de largo</p>
         </div>
         <div class="product-options">
-          <div class="opt-row">
-            <label class="opt-label">¿Qué quieres?</label>
-            <select class="opt-input" id="pitarras-modo" onchange="updatePitarras()">
-              <option value="juego">Juego de 3 pitarras (42 €)</option>
-              <option value="suelta">Una pitarra suelta (15 €)</option>
-            </select>
-          </div>
-          <div class="opt-row" id="pitarras-cual-wrap" style="display:none;">
-            <label class="opt-label">¿Cuál? (según la foto)</label>
-            <select class="opt-input" id="pitarras-cual">
-              <option value="Izquierda · alas hacia abajo">Izquierda · alas hacia abajo</option>
-              <option value="Centro · alas abiertas hacia arriba">Centro · alas abiertas hacia arriba</option>
-              <option value="Derecha · ala levantada">Derecha · ala levantada</option>
-            </select>
-          </div>
-          <div class="opt-row" id="pitarras-cant-wrap">
-            <label class="opt-label">Cantidad de juegos</label>
-            <select class="opt-input" id="pitarras-cant" onchange="updatePitarras()">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-            </select>
-          </div>
-          <div class="opt-price-row"><span>Total:</span><strong id="pitarras-total">42 €</strong></div>
+          <p class="opt-label" style="margin-bottom:0.6rem;">¿Cuántas quieres de cada una?</p>
+          <div class="opt-row"><label class="opt-label">Izquierda · alas hacia abajo</label><select class="opt-input pitarras-cant" data-nombre="Izquierda (alas hacia abajo)" onchange="updatePitarras()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <div class="opt-row"><label class="opt-label">Centro · alas abiertas hacia arriba</label><select class="opt-input pitarras-cant" data-nombre="Centro (alas abiertas hacia arriba)" onchange="updatePitarras()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <div class="opt-row"><label class="opt-label">Derecha · ala levantada</label><select class="opt-input pitarras-cant" data-nombre="Derecha (ala levantada)" onchange="updatePitarras()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <p class="price-note" id="pitarras-resumen" style="margin:0.4rem 0 0;">Elige al menos una pieza.</p>
+          <div class="opt-price-row"><span>Total:</span><strong id="pitarras-total">0 €</strong></div>
         </div>
         <button class="btn-add-cart" onclick="addCartPitarras()">Añadir al carrito</button>
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20las%20pitarras%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
@@ -2492,22 +2476,30 @@
     addToCart({ id: 'cajavino-pers-' + Date.now(), name: 'Caja de vino personalizada', price: 39, peso: 430, options: opts });
   }
 
-  // ── PITARRAS EN VUELO ──
+  // ── PITARRAS EN VUELO (1–2 piezas: 15 € · 3 o más: 14 € cada una = juego de 3 por 42 €) ──
+  function pitarrasPrecio(n) { return n >= 3 ? 14 : 15; }
+  function pitarrasReparto() {
+    const reparto = [];
+    document.querySelectorAll('#prod-pitarras .pitarras-cant').forEach(function (sel) {
+      const n = parseInt(sel.value, 10) || 0;
+      if (n > 0) reparto.push({ nombre: sel.getAttribute('data-nombre'), n: n });
+    });
+    return reparto;
+  }
   function updatePitarras() {
-    const modo = document.getElementById('pitarras-modo').value;
-    document.getElementById('pitarras-cual-wrap').style.display = modo === 'suelta' ? 'block' : 'none';
-    document.getElementById('pitarras-cant-wrap').style.display = modo === 'juego' ? 'block' : 'none';   // la pieza suelta es de 1 en 1
-    const cant = modo === 'juego' ? (parseInt(document.getElementById('pitarras-cant').value, 10) || 1) : 1;
-    document.getElementById('pitarras-total').textContent = (modo === 'juego' ? 42 : 15) * cant + ' €';
+    const reparto = pitarrasReparto();
+    const total = reparto.reduce(function (t, r) { return t + r.n; }, 0);
+    const precio = pitarrasPrecio(total);
+    document.getElementById('pitarras-total').textContent = (total * precio) + ' €';
+    document.getElementById('pitarras-resumen').textContent = total === 0 ? 'Elige al menos una pieza.'
+      : total + (total === 1 ? ' pieza' : ' piezas') + ' × ' + precio + ' €' + (total >= 3 ? ' · precio de vuelo completo' : ' · con 3 o más piezas, 14 € cada una');
   }
   function addCartPitarras() {
-    const modo = document.getElementById('pitarras-modo').value;
-    const cant = modo === 'juego' ? (parseInt(document.getElementById('pitarras-cant').value, 10) || 1) : 1;
-    if (modo === 'juego') {
-      addToCart({ id: 'pitarras-juego', name: 'Pitarras en vuelo · Juego de 3', price: 42, peso: 180, qty: cant, options: { 'Formato': 'Juego de 3 pitarras' } });
-    } else {
-      addToCart({ id: 'pitarras-suelta', name: 'Pitarra en vuelo · Pieza suelta', price: 15, peso: 60, qty: cant, options: { 'Pitarra': document.getElementById('pitarras-cual').value } });
-    }
+    const reparto = pitarrasReparto();
+    const total = reparto.reduce(function (t, r) { return t + r.n; }, 0);
+    if (total === 0) { alert('Elige al menos una pitarra.'); return; }
+    const detalle = reparto.map(function (r) { return r.nombre + ' × ' + r.n; }).join(' · ');
+    addToCart({ id: 'pitarras-vuelo', name: 'Pitarras en vuelo', price: pitarrasPrecio(total), peso: 60, qty: total, options: { 'Piezas': detalle } });
   }
 
   // ── NOMBRE PUERTA ──
