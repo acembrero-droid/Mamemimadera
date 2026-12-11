@@ -135,8 +135,10 @@
     .data-input.error { border-color: #e74c3c !important; background: #fff5f5; }
 
     /* ── Productos personalizables (Detallitos para bebés) ── */
-    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.8rem; align-items:start; max-width:1100px; margin:0 auto; }
-    .products-grid .product-img { height:250px; }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:1.8rem; align-items:start; max-width:1240px; margin:0 auto; }
+    .products-grid .product-img { height:auto !important; aspect-ratio:4 / 5; }
+    .products-grid .product-img .mini-carousel, .products-grid .product-img .mini-track { height:100%; }
+    .products-grid .product-img .mini-track img { height:100%; }
     .t-galeria { position: relative; }
     .t-galeria.t-gal-cuadrada { height: auto !important; aspect-ratio: 4 / 5; }
     .t-galeria img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
@@ -477,7 +479,7 @@
 
     <!-- Chupetero -->
     <div class="product-card fade-in">
-      <div class="product-img" style="position:relative; height:250px;">
+      <div class="product-img" style="position:relative;">
         <div class="mini-carousel">
           <div class="mini-track" id="chupeteTrack">
             <img src="images/chupetero1.jpg" alt="Chupetero personalizado oso" onclick="openLightbox(this.src)" style="object-position:center 20%;">
@@ -547,7 +549,7 @@
     <!-- Letra 3D -->
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/letra3d.jpg')">
-        <img src="images/letra3d.jpg" alt="Letra 3D">
+        <img src="images/letra3d.jpg" alt="Letra 3D" style="object-position:center 62%;">
         <span class="personalizable-badge">Personalizable</span>
         <span class="zoom-icon">🔍</span>
       </div>
@@ -600,7 +602,7 @@
     <!-- Banderín de madera -->
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/banderin.jpg')">
-        <img src="images/banderin.jpg" alt="Banderín personalizado">
+        <img src="images/banderin-4x5.jpg" alt="Banderín personalizado">
         <span class="personalizable-badge">Personalizable</span>
         <span class="zoom-icon">🔍</span>
       </div>
@@ -664,7 +666,7 @@
     <!-- Nombre para puerta -->
     <div class="product-card fade-in">
       <div class="product-img" onclick="openLightbox('images/puerta.jpg')">
-        <img src="images/puerta.jpg" alt="Nombre puerta">
+        <img src="images/puerta.jpg" alt="Nombre puerta" style="object-position:48% center;">
         <span class="personalizable-badge">Personalizable</span>
         <span class="zoom-icon">🔍</span>
       </div>
