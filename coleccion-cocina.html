@@ -138,6 +138,17 @@
     .opt-price-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-mid); border-top: 1px dashed var(--wood-light); padding-top: 0.5rem; margin-top: 0.3rem; }
     .opt-price-row strong { color: var(--wood-dark); font-size: 1rem; }
     .opt-counter { font-size: 0.7rem; margin-top: 0.3rem; color: var(--text-mid); }
+    .t-galeria { position: relative; }
+    .t-galeria.t-gal-cuadrada { height: auto !important; aspect-ratio: 4 / 5; }
+    .t-galeria img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; opacity: 0; transition: opacity 0.4s; cursor: zoom-in; }
+    .t-galeria img.activa { opacity: 1; }
+    .tg-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(253,248,240,0.9); color: #5a3e2b; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .tg-prev { left: 0.6rem; } .tg-next { right: 0.6rem; }
+    .tg-dots { position: absolute; bottom: 0.6rem; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 3; background: rgba(90,58,26,0.6); padding: 6px 10px; border-radius: 14px; }
+    .tg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.45); }
+    .tg-dots span.on { background: #fff; }
+    .personalizable-badge { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 3; background: var(--mint-dark); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 20px; }
+    .t-aviso-madera { text-align: center; font-size: 0.74rem; color: var(--text-mid); font-style: italic; margin: 1.6rem auto 0; max-width: 520px; line-height: 1.6; }
     .carousel { position: relative; overflow: hidden; height: 300px; width: 100%; }
     .carousel-track { display: flex; height: 100%; transition: transform 0.4s ease; will-change: transform; }
     .carousel-slide { min-width: 100%; width: 100%; flex-shrink: 0; position: relative; cursor: zoom-in; height: 300px; overflow: hidden; }
@@ -205,6 +216,14 @@
       <div class="cat-info">
         <h3>Tablas de cocina</h3>
         <p>Otoño · Navidad · Mar · Montaña</p>
+        <span class="cat-arrow">Ver más →</span>
+      </div>
+    </a>
+    <a class="cat-card fade-in" onclick="showPage('tablas-grabadas'); return false;" href="#">
+      <div class="img-wrap"><img src="images/tabla-arbol-grabado.jpg" alt="Tabla de cocina con árbol grabado al láser" style="object-position:center 60%;"></div>
+      <div class="cat-info">
+        <h3>Tablas grabadas al láser</h3>
+        <p>Dibujos grabados · Dedicatoria opcional</p>
         <span class="cat-arrow">Ver más →</span>
       </div>
     </a>
@@ -396,6 +415,54 @@
   </div>
 </div>
 
+<!-- TABLAS GRABADAS AL LÁSER PAGE -->
+<div class="product-page" id="page-tablas-grabadas">
+  <button class="back-btn" onclick="showGrid()">← Volver a Colección Cocina</button>
+  <div class="products-grid">
+    <div class="product-card fade-in" id="tabla-arbol">
+      <div class="product-img t-galeria t-gal-cuadrada">
+        <img class="activa" src="images/tabla-arbol-grabado.jpg" alt="Tabla de cocina de madera oscura con un árbol grabado al láser, cuerda de yute, flor seca y etiqueta MAMEMI">
+        <img src="images/tabla-arbol-grabado-detalle.jpg" alt="Detalle del árbol grabado al láser sobre la tabla de madera" loading="lazy">
+        <span class="personalizable-badge">Grabado láser</span>
+        <button type="button" class="tg-btn tg-prev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="tg-btn tg-next" aria-label="Foto siguiente">›</button>
+        <div class="tg-dots"><span class="on"></span><span></span></div>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Tablas grabadas al láser</p>
+        <h3>Tabla de cocina · Árbol</h3>
+        <p class="product-desc">Tabla de presentación en madera de alta calidad con un árbol grabado al láser. La madera está hidratada por ambas caras con aceite de calidad mineral. Lleva una decoración de cuerda de yute con flor seca, para colgarla o para regalarla tal cual.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">29 € / u</span></div>
+          <div class="price-row"><span>Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+          <p class="price-note">✦ IVA incluido · Precio por unidad</p>
+        </div>
+        <button class="btn-personalize" data-abrir="Añadir dedicatoria " data-cerrar="Ocultar dedicatoria " onclick="togglePersonalize(this)">Añadir dedicatoria <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">¿Quieres añadir una dedicatoria en la tabla?</label>
+            <select id="opt-tabla-arbol-dedicatoria" class="opt-input" onchange="updateTablaDedicatoria('arbol')">
+              <option value="no">No</option>
+              <option value="si">Sí (+5 €)</option>
+            </select>
+          </div>
+          <div id="tabla-arbol-dedicatoria-wrap" class="opt-row" style="display:none;">
+            <label class="opt-label">Texto de la dedicatoria (máx. 20 palabras)</label>
+            <textarea id="opt-tabla-arbol-texto" class="opt-input" rows="2" placeholder="ej. Para los mejores anfitriones, con todo nuestro cariño..." oninput="tablaWordCount('arbol')"></textarea>
+            <p class="opt-counter" id="tabla-arbol-counter">0 / 20 palabras</p>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="opt-tabla-arbol-total">29 €</strong></div>
+        </div>
+        </div></div>
+        <button class="btn-add-cart" onclick="addCartTabla('arbol')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20%C3%81rbol%20grabada%20al%20l%C3%A1ser" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
+  </div>
+  <p class="t-aviso-madera">✦ Cada pieza es única: al trabajar con madera natural, los tonos y las vetas pueden variar ligeramente respecto a las fotos ✦</p>
+</div>
+
 <!-- MAMEMI EN LA MESA -->
 <div class="product-page" id="page-mesa">
   <button class="back-btn" onclick="showGrid()">← Volver a Colección Cocina</button>
@@ -520,7 +587,7 @@
     document.querySelectorAll('.product-page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const pageLabels = { 'mar-montana': 'Tablas de cocina', 'mesa': 'Mamemi en la mesa', 'abrepared': 'Abrebotellas de pared' };
+    const pageLabels = { 'mar-montana': 'Tablas de cocina', 'tablas-grabadas': 'Tablas grabadas al láser', 'mesa': 'Mamemi en la mesa', 'abrepared': 'Abrebotellas de pared' };
     document.getElementById('breadcrumb').innerHTML = '<a href="index.html">Inicio</a> · <a href="#" onclick="showGrid();return false;">Colección Cocina</a> · ' + pageLabels[id];
   }
   function showGrid() {
@@ -532,7 +599,7 @@
   // Apertura directa desde el menú de la portada: #tablas, #mesa, #abrepared (y #tabla-navidad abre la tabla de Navidad)
   (function () {
     const h = location.hash.replace('#', '');
-    const mapa = { tablas: 'mar-montana', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared' };
+    const mapa = { tablas: 'mar-montana', 'tablas-grabadas': 'tablas-grabadas', 'tabla-arbol': 'tablas-grabadas', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared' };
     if (!mapa[h]) return;
     showPage(mapa[h]);
     if (h === 'tabla-navidad') setTimeout(function () { const el = document.getElementById('tabla-navidad'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
@@ -597,7 +664,8 @@
     mar: { id: 'tabla-mar', name: 'Tabla de cocina · Mar', price: 32, peso: 680 },
     montana: { id: 'tabla-montana', name: 'Tabla de cocina · Montaña', price: 32, peso: 680 },
     otono: { id: 'tabla-otono', name: 'Tabla de cocina · Otoño', price: 32, peso: 680 },
-    invierno: { id: 'tabla-invierno', name: 'Tabla de cocina · Navidad', price: 32, peso: 680 }
+    invierno: { id: 'tabla-invierno', name: 'Tabla de cocina · Navidad', price: 32, peso: 680 },
+    arbol: { id: 'tabla-arbol', name: 'Tabla de cocina · Árbol (grabada al láser)', price: 29, peso: 680 }
   };
   function tablaWordCount(tipo) {
     const ta = document.getElementById('opt-tabla-' + tipo + '-texto');
@@ -633,6 +701,55 @@
     }
     addToCart({ id: data.id, name: data.name, price, peso: data.peso, options: opts });
   }
+
+  // ── CARRUSEL (flechas y puntos de la tabla Mar) ──
+  const carruselPos = {};
+  function goToSlide(id, n) {
+    const track = document.getElementById(id + '-track'), car = document.getElementById(id + '-carousel');
+    if (!track || !car) return;
+    const total = track.children.length;
+    n = (n + total) % total; carruselPos[id] = n;
+    track.style.transform = 'translateX(-' + (n * 100) + '%)';
+    car.querySelectorAll('.carousel-dot').forEach(function (d, k) { d.classList.toggle('active', k === n); });
+  }
+  function moveCarousel(id, dir) { goToSlide(id, (carruselPos[id] || 0) + dir); }
+
+  // ── GALERÍA DE FOTOS (tablas grabadas) ──
+  function galeriaOk(im) { return !im.__roto && !(im.complete && im.naturalWidth === 0); }
+  document.addEventListener('error', function (e) {
+    var im = e.target; if (!im || im.tagName !== 'IMG' || !im.closest('.t-galeria')) return;
+    im.__roto = true;
+    var g = im.closest('.t-galeria'), imgs = Array.prototype.slice.call(g.querySelectorAll('img')), k = imgs.indexOf(im), d = g.querySelectorAll('.tg-dots span')[k];
+    if (d) d.style.display = 'none';
+    if (im.classList.contains('activa')) galeriaPaso(g, 1);
+  }, true);
+  function galeriaIr(g, n) {
+    var imgs = g.querySelectorAll('img'), dots = g.querySelectorAll('.tg-dots span');
+    if (n < 0 || n >= imgs.length || !galeriaOk(imgs[n])) return;
+    imgs.forEach(function (im, k) { im.classList.toggle('activa', k === n); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === n); });
+  }
+  function galeriaActual(g) { var i = 0; g.querySelectorAll('img').forEach(function (im, k) { if (im.classList.contains('activa')) i = k; }); return i; }
+  function galeriaPaso(g, dir) {
+    var imgs = g.querySelectorAll('img'), total = imgs.length, i = galeriaActual(g);
+    for (var t = 0; t < total; t++) { i = (i + dir + total) % total; if (galeriaOk(imgs[i])) { galeriaIr(g, i); return; } }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('.t-galeria'); if (!g) return;
+    var btn = e.target.closest('.tg-btn');
+    if (!btn) { if (g.__swiped) { g.__swiped = false; return; } openLightbox(g.querySelectorAll('img')[galeriaActual(g)].getAttribute('src')); return; }
+    galeriaPaso(g, btn.classList.contains('tg-next') ? 1 : -1);
+  });
+  (function () {
+    var x0 = null, g0 = null;
+    document.addEventListener('touchstart', function (e) { g0 = e.target.closest && e.target.closest('.t-galeria'); x0 = g0 ? e.touches[0].clientX : null; }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (x0 === null || !g0) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { g0.__swiped = true; galeriaPaso(g0, dx < 0 ? 1 : -1); }
+      x0 = null; g0 = null;
+    }, { passive: true });
+  })();
 
   // ── ABREBOTELLAS DE PARED ──
   function updateAbrePared() {
