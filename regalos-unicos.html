@@ -1576,15 +1576,15 @@
         <h3>Pitarras en vuelo · Juego de 3</h3>
         <p class="product-desc">Tres pitarras grabadas al láser, de unos 20 cm de largo cada una, pensadas para colgar en la pared a distintas alturas y simular el vuelo. Cada pieza lleva su enganche para colgar y un acabado con barniz mate. Puedes llevarte el juego completo o el pájaro que más te guste.</p>
         <div class="price-block">
-          <div class="price-row"><span>Juego de 3 pitarras</span><span class="amount">45 €</span></div>
-          <div class="price-row"><span>Pitarra suelta</span><span class="amount">15 € / u</span></div>
+          <div class="price-row"><span>Juego de 3 pitarras</span><span class="amount">42 €</span></div>
+          <div class="price-row"><span>Pitarra suelta</span><span class="amount">15 €</span></div>
           <p class="price-note">✦ IVA incluido · Cada pieza mide unos 20 cm de largo</p>
         </div>
         <div class="product-options">
           <div class="opt-row">
             <label class="opt-label">¿Qué quieres?</label>
             <select class="opt-input" id="pitarras-modo" onchange="updatePitarras()">
-              <option value="juego">Juego de 3 pitarras (45 €)</option>
+              <option value="juego">Juego de 3 pitarras (42 €)</option>
               <option value="suelta">Una pitarra suelta (15 €)</option>
             </select>
           </div>
@@ -1596,13 +1596,13 @@
               <option value="Derecha · ala levantada">Derecha · ala levantada</option>
             </select>
           </div>
-          <div class="opt-row">
-            <label class="opt-label">Cantidad</label>
+          <div class="opt-row" id="pitarras-cant-wrap">
+            <label class="opt-label">Cantidad de juegos</label>
             <select class="opt-input" id="pitarras-cant" onchange="updatePitarras()">
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             </select>
           </div>
-          <div class="opt-price-row"><span>Total:</span><strong id="pitarras-total">45 €</strong></div>
+          <div class="opt-price-row"><span>Total:</span><strong id="pitarras-total">42 €</strong></div>
         </div>
         <button class="btn-add-cart" onclick="addCartPitarras()">Añadir al carrito</button>
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20las%20pitarras%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
@@ -2495,15 +2495,16 @@
   // ── PITARRAS EN VUELO ──
   function updatePitarras() {
     const modo = document.getElementById('pitarras-modo').value;
-    const cant = parseInt(document.getElementById('pitarras-cant').value, 10) || 1;
     document.getElementById('pitarras-cual-wrap').style.display = modo === 'suelta' ? 'block' : 'none';
-    document.getElementById('pitarras-total').textContent = (modo === 'juego' ? 45 : 15) * cant + ' €';
+    document.getElementById('pitarras-cant-wrap').style.display = modo === 'juego' ? 'block' : 'none';   // la pieza suelta es de 1 en 1
+    const cant = modo === 'juego' ? (parseInt(document.getElementById('pitarras-cant').value, 10) || 1) : 1;
+    document.getElementById('pitarras-total').textContent = (modo === 'juego' ? 42 : 15) * cant + ' €';
   }
   function addCartPitarras() {
     const modo = document.getElementById('pitarras-modo').value;
-    const cant = parseInt(document.getElementById('pitarras-cant').value, 10) || 1;
+    const cant = modo === 'juego' ? (parseInt(document.getElementById('pitarras-cant').value, 10) || 1) : 1;
     if (modo === 'juego') {
-      addToCart({ id: 'pitarras-juego', name: 'Pitarras en vuelo · Juego de 3', price: 45, peso: 180, qty: cant, options: { 'Formato': 'Juego de 3 pitarras' } });
+      addToCart({ id: 'pitarras-juego', name: 'Pitarras en vuelo · Juego de 3', price: 42, peso: 180, qty: cant, options: { 'Formato': 'Juego de 3 pitarras' } });
     } else {
       addToCart({ id: 'pitarras-suelta', name: 'Pitarra en vuelo · Pieza suelta', price: 15, peso: 60, qty: cant, options: { 'Pitarra': document.getElementById('pitarras-cual').value } });
     }
