@@ -16,3 +16,8 @@
 /* carruseles que van fuera del recuadro de foto (tablas Mar, servilleteros…) */
 .products-grid .product-card .carousel, .t-grid .product-card .carousel { height: auto; aspect-ratio: 4 / 5; }
 .products-grid .product-card .carousel-slide, .t-grid .product-card .carousel-slide { height: 100%; }
+
+/* carruseles pequeños dentro del recuadro de foto (chupetero, discos…) */
+.products-grid .product-card .product-img .mini-carousel,
+.products-grid .product-card .product-img .mini-track { height: 100%; }
+.products-grid .product-card .product-img .mini-track img { height: 100%; max-height: none; }
