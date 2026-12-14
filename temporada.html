@@ -549,7 +549,7 @@
         <div class="price-block">
           <div class="price-row"><span>1–5 unidades</span><span class="amount">12 € / u</span></div>
           <div class="price-row"><span>6 unidades o más</span><span class="amount">10 € / u</span></div>
-          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Pintada a mano (colores de la foto o los que tú elijas): +3 € / u</p>
+          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Pintada a mano con los colores de la foto: +3 € / u · Con otros colores a tu elección: +5 € / u</p>
         </div>
         <button class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button>
         <div class="product-collapsible"><div>
@@ -579,11 +579,11 @@
             <div id="bola-nombres"></div>
           </div>
           <div class="opt-row">
-            <label class="opt-label">Acabado (pintada a mano: +3 € / u)</label>
+            <label class="opt-label">Acabado (pintada a mano: +3 € / u, o +5 € / u si eliges tú los colores)</label>
             <select class="opt-input" id="bola-color" onchange="updateBola()">
               <option value="no">Sin colorear, solo grabada</option>
               <option value="foto">Pintada a mano con los colores de la foto (+3 € por unidad)</option>
-              <option value="otros">Pintada a mano con otros colores que elijo yo (+3 € por unidad)</option>
+              <option value="otros">Pintada a mano con otros colores que elijo yo (+5 € por unidad)</option>
             </select>
             <div id="bola-color-otros" style="display:none;margin-top:0.4rem;">
               <textarea class="opt-input" id="bola-color-texto" rows="2" maxlength="200" placeholder="Escribe aquí los colores que prefieres (ej. gorro azul y bufanda blanca)" style="resize:vertical;"></textarea>
@@ -916,9 +916,9 @@
       qty >= 6 ? '6 unidades o más: 10 €/u (descuento aplicado)' : '1–5 unidades: 12 €/u';
     adornoCampos('bola-nombres', qty, 'Nombre', 'ej. Natàlia');
     document.querySelectorAll('#bola-nombres input').forEach(function (i) { i.maxLength = 16; });
-    const cv = document.getElementById('bola-color').value, color = cv !== 'no';
+    const cv = document.getElementById('bola-color').value, extra = cv === 'foto' ? 3 : (cv === 'otros' ? 5 : 0);
     document.getElementById('bola-color-otros').style.display = cv === 'otros' ? 'block' : 'none';
-    document.getElementById('bola-total').textContent = ((adornoPrecio(qty) + (color ? 3 : 0)) * qty) + ' €';
+    document.getElementById('bola-total').textContent = ((adornoPrecio(qty) + extra) * qty) + ' €';
   }
   function addCartBola() {
     const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('bola-qty').value) || 1));
@@ -930,7 +930,7 @@
       alert(qty > 1 ? 'Por favor rellena todos los nombres (faltan algunos).' : 'Por favor escribe el nombre que quieres grabar.');
       return;
     }
-    const cv = document.getElementById('bola-color').value, color = cv !== 'no';
+    const cv = document.getElementById('bola-color').value, extra = cv === 'foto' ? 3 : (cv === 'otros' ? 5 : 0);
     const colorTxt = document.getElementById('bola-color-texto');
     if (cv === 'otros' && !colorTxt.value.trim()) {
       colorTxt.classList.add('field-required'); colorTxt.focus();
@@ -939,7 +939,7 @@
     }
     const idioma = document.getElementById('bola-idioma').value;
     const cuerda = document.getElementById('bola-cuerda').value;
-    const precio = adornoPrecio(qty) + (color ? 3 : 0);   // el tramo lo marca el total de bolas del pedido
+    const precio = adornoPrecio(qty) + extra;   // el tramo lo marca el total de bolas del pedido
     const grupos = {}, orden = [];
     nombres.forEach(function (inp) {
       const n = inp.value.trim().replace(/\s+/g, ' ');
@@ -950,7 +950,7 @@
       const g = grupos[k];
       const opts = { 'Diseño': 'Pato', 'Felicitación': idioma, 'Estilo de cuerda': cuerda, 'Nombre': g.n };
       if (cv === 'foto') opts['Acabado · pintada a mano +3 €/u'] = 'Con los colores de la foto';
-      if (cv === 'otros') opts['Acabado · pintada a mano +3 €/u'] = 'Otros colores: ' + colorTxt.value.trim().replace(/\s+/g, ' ');
+      if (cv === 'otros') opts['Acabado · pintada a mano con colores elegidos +5 €/u'] = 'Otros colores: ' + colorTxt.value.trim().replace(/\s+/g, ' ');
       addToCart({ id: 'bola-nombre-' + Date.now() + '-' + idx, name: 'Bola de Navidad · Con tu nombre', price: precio, qty: g.qty, peso: 20, options: opts });
     });
   }
