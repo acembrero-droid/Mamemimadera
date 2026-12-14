@@ -545,11 +545,11 @@
       <div class="product-body">
         <p class="product-cat">Detallitos · 🎄 Navidad</p>
         <h3>Bola de Navidad · Con tu nombre</h3>
-        <p class="product-desc">Bola de madera grabada al láser con un patito con bufanda y luces de Navidad, el nombre que tú elijas y la felicitación «Feliz Navidad» o «Bon Nadal», con un lazo de cuerda para colgarla en el árbol. Puedes pedirla en tono natural o con un toque de color pintado a mano. Un detalle para regalar o para tener tu propia bola con nombre.</p>
+        <p class="product-desc">Bola de madera grabada al láser con un patito con bufanda y luces de Navidad, el nombre que tú elijas y la felicitación «Feliz Navidad» o «Bon Nadal», con un lazo de cuerda para colgarla en el árbol. Puedes pedirla en tono natural, pintada a mano con los colores de la foto o con los colores que prefieras. Un detalle para regalar o para tener tu propia bola con nombre.</p>
         <div class="price-block">
           <div class="price-row"><span>1–5 unidades</span><span class="amount">12 € / u</span></div>
           <div class="price-row"><span>6 unidades o más</span><span class="amount">10 € / u</span></div>
-          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Toque de color pintado a mano: +3 € / u</p>
+          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Pintada a mano (colores de la foto o los que tú elijas): +3 € / u</p>
         </div>
         <button class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button>
         <div class="product-collapsible"><div>
@@ -579,11 +579,11 @@
             <div id="bola-nombres"></div>
           </div>
           <div class="opt-row">
-            <label class="opt-label">¿Con toque de color pintado a mano? (+3 € / u)</label>
+            <label class="opt-label">Acabado (pintada a mano: +3 € / u)</label>
             <select class="opt-input" id="bola-color" onchange="updateBola()">
-              <option value="no">Sin colorear, solo grabado</option>
-              <option value="foto">Con los colores de la foto (+3 € por unidad)</option>
-              <option value="otros">Con otros colores que elijo yo (+3 € por unidad)</option>
+              <option value="no">Sin colorear, solo grabada</option>
+              <option value="foto">Pintada a mano con los colores de la foto (+3 € por unidad)</option>
+              <option value="otros">Pintada a mano con otros colores que elijo yo (+3 € por unidad)</option>
             </select>
             <div id="bola-color-otros" style="display:none;margin-top:0.4rem;">
               <textarea class="opt-input" id="bola-color-texto" rows="2" maxlength="200" placeholder="Escribe aquí los colores que prefieres (ej. gorro azul y bufanda blanca)" style="resize:vertical;"></textarea>
@@ -949,8 +949,8 @@
     orden.forEach(function (k, idx) {
       const g = grupos[k];
       const opts = { 'Diseño': 'Pato', 'Felicitación': idioma, 'Estilo de cuerda': cuerda, 'Nombre': g.n };
-      if (cv === 'foto') opts['Toque de color pintado a mano · +3 €/u'] = 'Sí, con los colores de la foto';
-      if (cv === 'otros') opts['Toque de color pintado a mano · +3 €/u'] = 'Sí, otros colores: ' + colorTxt.value.trim().replace(/\s+/g, ' ');
+      if (cv === 'foto') opts['Acabado · pintada a mano +3 €/u'] = 'Con los colores de la foto';
+      if (cv === 'otros') opts['Acabado · pintada a mano +3 €/u'] = 'Otros colores: ' + colorTxt.value.trim().replace(/\s+/g, ' ');
       addToCart({ id: 'bola-nombre-' + Date.now() + '-' + idx, name: 'Bola de Navidad · Con tu nombre', price: precio, qty: g.qty, peso: 20, options: opts });
     });
   }
