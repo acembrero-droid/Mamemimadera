@@ -43,6 +43,7 @@ window.TEMPORADA_CONFIG = {
         { ficha: 'tabla-navidad', nombre: 'Tabla de cocina · Navidad' },
         { ficha: 'tabla-ciervo', nombre: 'Tabla de cocina · Ciervo' },
         { ficha: 'adorno-navidad', nombre: 'Adorno · Mi primera Navidad' },
+        { ficha: 'bola-nombre', nombre: 'Bola de Navidad · Con tu nombre' },
         { ficha: 'adorno-calado', nombre: 'Adorno · Mi primera Navidad calado' },
         { ficha: 'adorno-hermanos', nombre: 'Adorno · Soy hermano/a' },
         { ficha: 'adorno-familia', nombre: 'Adornos navideños · Para la familia' },

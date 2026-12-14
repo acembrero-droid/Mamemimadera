@@ -532,6 +532,66 @@
     </div>
 </template>
 
+<template id="ficha-bola-nombre">
+<div class="product-card t-ficha fade-in visible" id="bola-nombre">
+      <div class="product-img" onclick="openLightbox('images/bola-navidad-nombre.jpg')">
+        <img src="images/bola-navidad-nombre.jpg" alt="Bola de Navidad de madera con un pato con bufanda y luces, el nombre Natàlia y Bon Nadal grabados, con toque de color pintado a mano y cuerda verde y roja" style="object-position:center 45%;">
+        <span class="personalizable-badge">Edición Navidad</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Detallitos · 🎄 Navidad</p>
+        <h3>Bola de Navidad · Con tu nombre</h3>
+        <p class="product-desc">Bola de madera grabada al láser con un patito con bufanda y luces de Navidad, el nombre que tú elijas y la felicitación «Feliz Navidad» o «Bon Nadal», con un lazo de cuerda para colgarla en el árbol. Puedes pedirla en tono natural o con un toque de color pintado a mano. Un detalle para regalar o para tener tu propia bola con nombre.</p>
+        <div class="price-block">
+          <div class="price-row"><span>1–5 unidades</span><span class="amount">12 € / u</span></div>
+          <div class="price-row"><span>6 unidades o más</span><span class="amount">10 € / u</span></div>
+          <p class="price-note">✦ IVA incluido · Nombre sin suplemento · Toque de color pintado a mano: +3 € / u</p>
+        </div>
+        <button class="btn-personalize" onclick="togglePersonalize(this)">Personalizar <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="price-alert">✦ Antes de grabarla, te envío una propuesta digital del diseño para que me confirmes que es tal y como lo quieres.</div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">Cantidad:</label>
+            <input type="number" id="bola-qty" class="opt-input" min="1" value="1" oninput="updateBola()">
+            <p class="price-note" id="bola-tramo" style="margin-top:0.3rem;">1–5 unidades: 12 €/u</p>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">Felicitación grabada</label>
+            <select class="opt-input" id="bola-idioma">
+              <option value="Feliz Navidad">Castellano · «Feliz Navidad»</option>
+              <option value="Bon Nadal">Català · «Bon Nadal»</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">¿Qué estilo de cuerda prefieres?</label>
+            <select class="opt-input" id="bola-cuerda">
+              <option value="Cuerda verde y roja">Cuerda verde y roja</option>
+              <option value="Yute">Yute</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">Nombre (máximo 16 letras)</label>
+            <div id="bola-nombres"></div>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label">¿Con toque de color pintado a mano? (+3 € / u)</label>
+            <select class="opt-input" id="bola-color" onchange="updateBola()">
+              <option value="no">No, solo grabado</option>
+              <option value="si">Sí, con toque de color (+3 € por unidad)</option>
+            </select>
+            <p class="price-note" id="bola-color-nota" style="display:none;">Después del pedido te escribo para que me cuentes qué colores prefieres.</p>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="bola-total">12 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addCartBola()">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20bola%20de%20Navidad%20con%20nombre" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+        </div></div>
+      </div>
+    </div>
+</template>
+
 <template id="ficha-adorno-perro"><div data-adorno-mascotas="perro" data-plegable="1"></div></template>
 <template id="ficha-adorno-gato"><div data-adorno-mascotas="gato" data-plegable="1"></div></template>
 <template id="ficha-adorno-otro-peludo"><div data-adorno-mascotas="otro" data-plegable="1"></div></template>
@@ -543,7 +603,7 @@
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="temporada-config.js?v=20261211c"></script>
+<script src="temporada-config.js?v=20261214a"></script>
 <script>
   (function () {
     var cfg = window.TEMPORADA_CONFIG || {};
@@ -839,6 +899,47 @@
       addToCart({ id: 'adorno-navidad-' + Date.now() + '-' + idx, name: 'Adorno · Mi primera Navidad', price: precio, qty: g.qty, peso: 20, options: opts });
     });
   }
+  // Bola de Navidad «Con tu nombre»: 12 € (1–5) · 10 € (6 o más) · color a mano +3 €/u
+  function updateBola() {
+    const qi = document.getElementById('bola-qty'); if (!qi) return;
+    let qty = parseInt(qi.value) || 1;
+    if (qty < 1) { qty = 1; qi.value = 1; }
+    if (qty > 50) { qty = 50; qi.value = 50; }
+    document.getElementById('bola-tramo').textContent =
+      qty >= 6 ? '6 unidades o más: 10 €/u (descuento aplicado)' : '1–5 unidades: 12 €/u';
+    adornoCampos('bola-nombres', qty, 'Nombre', 'ej. Natàlia');
+    document.querySelectorAll('#bola-nombres input').forEach(function (i) { i.maxLength = 16; });
+    const color = document.getElementById('bola-color').value === 'si';
+    document.getElementById('bola-color-nota').style.display = color ? 'block' : 'none';
+    document.getElementById('bola-total').textContent = ((adornoPrecio(qty) + (color ? 3 : 0)) * qty) + ' €';
+  }
+  function addCartBola() {
+    const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('bola-qty').value) || 1));
+    const nombres = Array.from(document.querySelectorAll('#bola-nombres input'));
+    let falta = null;
+    nombres.forEach(function (inp) { if (!inp.value.trim()) { inp.classList.add('field-required'); if (!falta) falta = inp; } });
+    if (falta) {
+      falta.focus();
+      alert(qty > 1 ? 'Por favor rellena todos los nombres (faltan algunos).' : 'Por favor escribe el nombre que quieres grabar.');
+      return;
+    }
+    const idioma = document.getElementById('bola-idioma').value;
+    const cuerda = document.getElementById('bola-cuerda').value;
+    const color = document.getElementById('bola-color').value === 'si';
+    const precio = adornoPrecio(qty) + (color ? 3 : 0);   // el tramo lo marca el total de bolas del pedido
+    const grupos = {}, orden = [];
+    nombres.forEach(function (inp) {
+      const n = inp.value.trim().replace(/\s+/g, ' ');
+      if (!grupos[n]) { grupos[n] = { n: n, qty: 0 }; orden.push(n); }
+      grupos[n].qty++;
+    });
+    orden.forEach(function (k, idx) {
+      const g = grupos[k];
+      const opts = { 'Diseño': 'Pato', 'Felicitación': idioma, 'Estilo de cuerda': cuerda, 'Nombre': g.n };
+      if (color) opts['Toque de color pintado a mano · +3 €/u'] = 'Sí (te escribiré para acordar los colores)';
+      addToCart({ id: 'bola-nombre-' + Date.now() + '-' + idx, name: 'Bola de Navidad · Con tu nombre', price: precio, qty: g.qty, peso: 20, options: opts });
+    });
+  }
   const tablaData = {
     invierno: { id: 'tabla-invierno', name: 'Tabla de cocina · Navidad', price: 32, peso: 680 },
     ciervo: { id: 'tabla-ciervo', name: 'Tabla de cocina · Ciervo', price: 29, peso: 500 }
@@ -942,6 +1043,7 @@
   function lightboxMove(e) { if (e) e.stopPropagation(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
   if (document.getElementById('adorno-qty')) updateAdorno();
+  if (document.getElementById('bola-qty')) updateBola();
   if (document.getElementById('calado-qty')) updateCalado();
   if (document.getElementById('familia-qty')) updateFamilia();
   if (document.getElementById('herm-qty')) updateHermanos();
