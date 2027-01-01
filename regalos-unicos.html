@@ -1593,6 +1593,29 @@
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20los%20p%C3%A1jaros%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
+<div class="product-card fade-in" id="prod-petirrojo">
+      <div class="product-img" onclick="openLightbox('images/petirrojo.jpg')">
+        <img src="images/petirrojo.jpg" alt="Petirrojo de madera en vuelo, cortado y grabado al láser y coloreado a mano con acuarela">
+        <span class="limited-badge">Coloreado a mano</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">En madera · Decoración</p>
+        <h3>Petirrojo en vuelo</h3>
+        <p class="product-desc">Petirrojo de madera de unos 20 cm de largo, cortado y grabado al láser y coloreado a mano con una base de acuarela y rotulador por encima para resaltar los detalles. Lleva una chapita por detrás para colgarlo en la pared. Como está pintado a mano, cada petirrojo es único.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio</span><span class="amount">32 €</span></div>
+          <div class="price-row"><span>Medidas</span><span class="amount">≈ 20 cm</span></div>
+          <p class="price-note">✦ IVA incluido · Se pinta bajo pedido</p>
+        </div>
+        <div class="product-options">
+          <div class="opt-row"><label class="opt-label">Cantidad</label><input type="number" id="petirrojo-qty" class="opt-input" min="1" max="10" value="1" oninput="document.getElementById('petirrojo-total').textContent=(Math.max(1,parseInt(this.value)||1)*32)+' €'"></div>
+          <div class="opt-price-row"><span>Total:</span><strong id="petirrojo-total">32 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart({ id: 'petirrojo-vuelo', name: 'Petirrojo en vuelo', price: 32, peso: 150, qty: Math.max(1, Math.min(10, parseInt(document.getElementById('petirrojo-qty').value) || 1)), options: {} })">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20el%20petirrojo%20en%20vuelo" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
 <div class="product-card fade-in" id="prod-posavasos">
       <div class="product-img" onclick="openLightbox('images/posavasos.jpg')">
         <img src="images/posavasos.jpg" alt="Discos personalizados grabados en madera">
@@ -1823,7 +1846,7 @@
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="regalos-config.js?v=20270101d"></script>
+<script src="regalos-config.js?v=20270101e"></script>
 <script src="compartir-producto.js?v=20261112a"></script>
 <script>
   function togglePersonalize(btn) {

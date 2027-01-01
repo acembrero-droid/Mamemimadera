@@ -93,6 +93,7 @@ window.REGALOS = {
     "Caja de vino personalizada": {"para": ["cumple", "casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "vino botella regalo anfitriones"},
     "Discos grabados en madera": {"para": ["casa", "mama", "cumple"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "posavasos discos mesa"},
     "Pájaros en vuelo · Pitarra": {"para": ["casa"], "tipo": "decoracion", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "pajaros pájaros pitarra pitarras becada chocha agachadiza pajaro pajaros aves vuelo caza monte decoracion pared colgar"},
+    "Petirrojo en vuelo": {"para": ["casa"], "tipo": "decoracion", "tec": ["madera"], "etiqueta": "Coloreado a mano", "palabras": "petirrojo pajaro pájaro decoracion pared hogar acuarela"},
     "Abrebotellas de bambú magnético": {"para": ["casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Bambú · grabado láser", "palabras": "abrebotellas cocina nevera"},
     "Disco · Sant Jordi 2026": {"para": ["lectores", "cumple"], "tipo": "discos", "tec": ["madera"], "etiqueta": "Edición Mamemi · Discos", "palabras": "sant jordi libro rosa dragon"}
   }
