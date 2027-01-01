@@ -30,7 +30,9 @@ window.REGALOS = {
   // Para añadir uno nuevo, copia un bloque y cambia los datos.
   tambien: [
     { titulo: 'Cantimplora motivacional · 500 ml', sub: 'Con tu diseño grabado y, si quieres, un nombre', imagen: 'images/momento-mimate.jpg', desde: '33 €', href: 'momento-mimate.html', para: ['mama', 'profes', 'cumple'], palabras: 'cantimplora botella agua motivacional momento mimate grabada' },
-    { titulo: 'Tablas de cocina', sub: 'Otoño · Navidad · Mar · Montaña, con dedicatoria grabada', imagen: 'images/tablas_cocina.jpg', desde: '32 €', href: 'coleccion-cocina.html#tablas', para: ['mama', 'casa'], palabras: 'tabla cocina cortar madera dedicatoria' },
+    { titulo: 'Tablas de cocina', sub: 'Navidad · Viva la Vida · Otoño · Mar, decoradas a mano y con dedicatoria', imagen: 'images/tablas_cocina.jpg', desde: '32 €', href: 'coleccion-cocina.html#tablas', para: ['mama', 'casa'], palabras: 'tabla tablas cocina cortar madera dedicatoria decoupage viva la vida madre abuela hogar' },
+    { titulo: 'Tablas grabadas al láser', sub: 'Árbol · Silueta Florida · Ciervo, con dedicatoria', imagen: 'images/tablas-grabadas-portada.jpg', desde: '29 €', href: 'coleccion-cocina.html#tablas-grabadas', para: ['mama', 'casa'], palabras: 'tabla tablas grabada laser arbol ciervo silueta florida madre abuela hogar' },
+    { titulo: 'Posavasos Naturaleza y Viva la Vida', sub: 'Decorados a mano · desde 4, a 12 € cada uno', imagen: 'images/viva-la-vida/pack-posavasos.jpg', desde: '15 €', href: 'coleccion-cocina.html#posavasos', para: ['mama', 'casa'], palabras: 'posavasos decoupage viva la vida naturaleza loro madre abuela hogar mesa' },
     { titulo: 'Abrebotellas de pared', sub: 'Madera con cesta metálica recoge chapas', imagen: 'images/abrebotellas_pared.jpg', desde: '20 €', href: 'coleccion-cocina.html#abrepared', para: ['casa'], palabras: 'abrebotellas pared cerveza chapas cocina' },
     { titulo: 'Posavasos para eventos', sub: 'Madera grabada con láser · pedidos desde 10 unidades', imagen: 'images/posavasos-eventos.jpg', desde: '2,90 € / u', href: 'detallitos-eventos.html#posavasos', para: ['cumple'], palabras: 'posavasos evento boda bautizo comunion celebracion invitados' }
   ],
@@ -87,7 +89,7 @@ window.REGALOS = {
     "Imán · Baides está en mi corazón": {"para": ["casa"], "tipo": "imanes", "tec": ["madera"], "etiqueta": "Edición Mamemi · Imanes", "palabras": "iman nevera baides girasol pueblo recuerdo"},
     "Disco · Baides está en mi corazón": {"para": ["casa"], "tipo": "discos", "tec": ["madera"], "etiqueta": "Edición Mamemi · Discos", "palabras": "baides girasol pueblo recuerdo"},
     "Caja de vino personalizada": {"para": ["cumple", "casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "vino botella regalo anfitriones"},
-    "Discos grabados en madera": {"para": ["casa", "cumple"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "posavasos discos mesa"},
+    "Discos grabados en madera": {"para": ["casa", "mama", "cumple"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "posavasos discos mesa"},
     "Pájaros en vuelo · Pitarra": {"para": ["casa"], "tipo": "decoracion", "tec": ["madera"], "etiqueta": "Grabado láser en madera", "palabras": "pajaros pájaros pitarra pitarras becada chocha agachadiza pajaro pajaros aves vuelo caza monte decoracion pared colgar"},
     "Abrebotellas de bambú magnético": {"para": ["casa"], "tipo": "mesa", "tec": ["madera"], "etiqueta": "Bambú · grabado láser", "palabras": "abrebotellas cocina nevera"},
     "Disco · Sant Jordi 2026": {"para": ["lectores", "cumple"], "tipo": "discos", "tec": ["madera"], "etiqueta": "Edición Mamemi · Discos", "palabras": "sant jordi libro rosa dragon"}
