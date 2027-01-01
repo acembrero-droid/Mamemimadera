@@ -612,7 +612,7 @@
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="temporada-config.js?v=20270101a"></script>
+<script src="temporada-config.js?v=20270101b"></script>
 <script>
   (function () {
     var cfg = window.TEMPORADA_CONFIG || {};
@@ -651,7 +651,7 @@
         '<p class="price-note">✦ IVA incluido' + (p.nota ? ' · ' + esc(p.nota) : '') + '</p></div>' +
         '<div class="product-options">';
       ops.forEach(function (o, k) {
-        html += '<div class="opt-row"><label class="opt-label">' + esc(o.nombre) + (o.obligatorio === false ? ' (opcional)' : '') + '</label>';
+        html += '<div class="opt-row" data-row="' + k + '"><label class="opt-label">' + esc(o.nombre) + (o.obligatorio === false ? ' (opcional)' : '') + '</label>';
         if (o.tipo === 'texto') {
           html += '<input type="text" class="opt-input" data-o="' + k + '" maxlength="' + (o.maximo || 60) + '" placeholder="' + esc(o.placeholder || '') + '">';
         } else {
@@ -669,21 +669,30 @@
         '<button class="btn-add-cart" type="button">Añadir al carrito</button>' +
         '<a class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;" href="https://wa.me/34622562499?text=' + encodeURIComponent('Hola! Me interesa: ' + p.nombre) + '">¿Dudas? Escríbeme</a></div>';
       card.innerHTML = html;
+      // Campos que solo aparecen si en otra opción se ha elegido un valor concreto (siElige: ['Opción', 1, 2])
+      function visible(o) {
+        if (!o.siElige) return true;
+        var k = -1; ops.forEach(function (x, j) { if (x.nombre === o.siElige[0]) k = j; });
+        var s = card.querySelector('select[data-o="' + k + '"]');
+        return !!s && o.siElige.slice(1).indexOf(parseInt(s.value)) !== -1;
+      }
+      function mostrar() { ops.forEach(function (o, k) { var row = card.querySelector('[data-row="' + k + '"]'); if (row) row.style.display = visible(o) ? '' : 'none'; }); }
       function extras() {
         var ex = 0;
         ops.forEach(function (o, k) {
-          if (o.tipo === 'texto') return;
+          if (o.tipo === 'texto' || !visible(o)) return;
           var s = card.querySelector('select[data-o="' + k + '"]'), v = (o.valores || [])[s.value];
           if (v && typeof v !== 'string') ex += v.extra || 0;
         });
         return ex;
       }
       function qty() { return Math.max(1, Math.min(50, parseInt(card.querySelector('[data-q]').value) || 1)); }
-      function total() { card.querySelector('[data-total]').textContent = ((base + extras()) * qty()) + ' €'; }
-      card.addEventListener('input', total); card.addEventListener('change', total);
+      function total() { mostrar(); card.querySelector('[data-total]').textContent = ((base + extras()) * qty()) + ' €'; }
+      card.addEventListener('input', total); card.addEventListener('change', total); setTimeout(total, 0);
       card.querySelector('.btn-add-cart').addEventListener('click', function () {
         var opts = {}, falta = null;
         ops.forEach(function (o, k) {
+          if (!visible(o)) return;
           var el = card.querySelector('[data-o="' + k + '"]'), val;
           if (o.tipo === 'texto') { val = el.value.trim().replace(/\s+/g, ' '); if (!val && o.obligatorio !== false) { falta = falta || el; el.classList.add('field-required'); } }
           else { var v = (o.valores || [])[el.value]; val = typeof v === 'string' ? v : v.texto; }
