@@ -228,6 +228,14 @@
           <span class="cat-arrow">Ver más →</span>
         </div>
       </a>
+      <a href="#bisuteria" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/pulseras.jpg" style="object-position:center 55%;" alt="Pulseras de cordón de colores con colgante dorado de filigrana"></div>
+        <div class="cat-info">
+          <h3>Bisutería</h3>
+          <p>Pulseras de filigrana, en tres colores</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
       <a href="#packs" class="cat-card fade-in visible">
         <div class="img-wrap"><img src="images/viva-la-vida/pack-mesa.jpg?v=4" style="object-position:center 72%;" alt="Tabla grande con dos posavasos"></div>
         <div class="cat-info">
@@ -238,8 +246,8 @@
       </a>
       <div class="vlv-prox fade-in visible">
         <span class="tag">Próximamente</span>
-        <h3>Collares y pulseras</h3>
-        <p>Hechos a mano para completar la colección. Muy pronto, aquí.</p>
+        <h3>Collares</h3>
+        <p>Hechos a mano, a juego con las pulseras. Muy pronto, aquí.</p>
       </div>
     </div>
   </div>
@@ -725,6 +733,55 @@
 </section>
 </div>
 
+<div class="product-page" id="pp-bisuteria">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="bisuteria" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Bisutería</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Pulseras hechas a mano con cordones de colores y detalles dorados. Muy pronto, también collares.</p>
+    <div class="products-grid" style="grid-template-columns:minmax(0,400px);justify-content:center;">
+      <div class="product-card vlv-card fade-in visible" id="pulsera-filigrana" data-id="vlv-pulsera-filigrana" data-name="Pulsera Filigrana · Viva la Vida" data-price="10" data-peso="20">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/pulseras.jpg')">
+          <img src="images/viva-la-vida/pulseras.jpg" style="object-position:center 55%;" alt="Pulseras de cordón fucsia, azul marino y verde con colgante dorado de filigrana" loading="lazy">
+          <span class="personalizable-badge">Hecha a mano</span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bisutería</p>
+          <h3>Pulsera · Filigrana</h3>
+          <p class="hu-desc">Pulsera de cordón trenzado con un colgante dorado de filigrana y cierre deslizante para ajustarla a la muñeca. Elige el color del cordón: fucsia, azul marino o verde.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">10 €</span></div>
+            <p class="price-note">✦ IVA incluido · Se hace bajo pedido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Color del cordón</label>
+              <select data-opt="Color"><option>Fucsia</option><option>Azul marino</option><option>Verde</option></select>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="20" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>10 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20pulsera%20de%20filigrana%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20pulsera%20de%20filigrana%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas otro color o un regalo especial? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
 <div class="product-page" id="pp-packs">
 <a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
 <section class="cat-section" id="packs" style="padding-top:1.5rem;padding-bottom:2rem;">
@@ -948,8 +1005,8 @@
   });
 
   // Portada con apartados (#cocina, #llaveros, #bolsos, #packs); los enlaces a un producto (#tabla-grande…) abren su apartado
-  var PAGINAS = { 'cocina': 'pp-cocina', 'llaveros': 'pp-llaveros', 'bolsos': 'pp-bolsos', 'packs': 'pp-packs', 'decoracion': 'pp-decoracion' };
-  var NOMBRES = { 'cocina': 'Cocina', 'llaveros': 'Llaveros', 'bolsos': 'Bolsos y mochila', 'packs': 'Packs', 'decoracion': 'Decoración' };
+  var PAGINAS = { 'cocina': 'pp-cocina', 'llaveros': 'pp-llaveros', 'bolsos': 'pp-bolsos', 'packs': 'pp-packs', 'decoracion': 'pp-decoracion', 'bisuteria': 'pp-bisuteria' };
+  var NOMBRES = { 'cocina': 'Cocina', 'llaveros': 'Llaveros', 'bolsos': 'Bolsos y mochila', 'packs': 'Packs', 'decoracion': 'Decoración', 'bisuteria': 'Bisutería' };
   function ruta(subir) {
     var h = (location.hash || '').replace('#', ''), id = PAGINAS[h], ficha = null;
     if (!id && h) { ficha = document.getElementById(h); var pp = ficha && ficha.closest('.product-page'); if (pp) { id = pp.id; h = Object.keys(PAGINAS).filter(function (k) { return PAGINAS[k] === id; })[0]; } else ficha = null; }
