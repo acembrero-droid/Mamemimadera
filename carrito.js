@@ -22,7 +22,7 @@
   const STOCK_LIMITE = {
     'tabla-mar': 2,
     'tabla-otono': 2,
-    'tabla-invierno': 5,
+    'tabla-invierno': 2,
     'collar-luna-negra': 0
   };
   window.STOCK_LIMITE = STOCK_LIMITE;
