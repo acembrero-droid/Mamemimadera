@@ -250,7 +250,7 @@
   <div class="products-grid">
 
     <!-- Adorno Mi primera Navidad -->
-    <div class="product-card fade-in" id="adorno-navidad">
+    <div class="product-card fade-in" id="adorno-navidad" data-navidad>
       <div class="product-img t-galeria t-gal-cuadrada">
         <img class="activa" src="images/adorno-primera-navidad.jpg" alt="Adorno navideño Mi primera Navidad con toque de color pintado a mano y cuerda verde y roja">
         <img src="images/adorno-primera-navidad-natural-cat.jpg" alt="Adorno Mi primera Navidad en versión natural, sin color, en catalán, con cuerda de yute" loading="lazy">
@@ -340,7 +340,7 @@
     </div>
 
     <!-- Adorno Mi primera Navidad calado -->
-    <div class="product-card fade-in" id="adorno-calado">
+    <div class="product-card fade-in" id="adorno-calado" data-navidad>
       <div class="product-img t-galeria t-gal-cuadrada">
         <img class="activa" src="images/adorno-primera-navidad-calado.jpg" alt="Adorno de madera Mi primera Navidad con la frase calada en la propia madera, nombre del bebé grabado y cuerda verde y roja">
         <span class="personalizable-badge">Nuevo · Edición Navidad</span>
@@ -388,7 +388,7 @@
     </div>
 
     <!-- Adorno Soy hermano/a -->
-    <div class="product-card fade-in" id="adorno-hermanos">
+    <div class="product-card fade-in" id="adorno-hermanos" data-navidad>
       <div class="product-img t-galeria t-gal-cuadrada">
         <img class="activa" src="images/adorno-hermana-mayor.jpg" alt="Adorno de madera en forma de árbol de Navidad con un pingüino, el nombre Martina y la frase Soy hermana mayor 2026, con cuerda verde y roja">
         <span class="personalizable-badge">Nuevo · Edición Navidad</span>
@@ -1114,6 +1114,7 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 </script>
+<script src="fin-navidad.js?v=20270101a"></script>
 <script src="cookies-banner.js"></script>
 <script>
   // ── BOTÓN FLOTANTE VOLVER (solo móvil) ──
