@@ -126,13 +126,6 @@ window.TEMPORADA_CONFIG = {
           descripcion: 'Abrebotellas de madera con una frase corta o un nombre grabado al láser, incluido en el precio.',
           nota: 'Te confirmo el diseño antes de grabarlo',
           opciones: [ { nombre: 'Frase o nombre', tipo: 'texto', placeholder: 'ej. La cervecita de papá', maximo: 40 } ] },
-        { carrito: true, id: 'padre-abrebotellas-pared', nombre: 'Abrebotellas de pared con recogetapas', precio: '20 €', peso: 500, imagen: 'images/esencia-abrebotellas-pared.jpg',
-          descripcion: 'Abrebotellas de madera para colgar en la pared, con recogetapas de rejilla. Desde 20 € sin grabar hasta 28 € con dibujo y frase.',
-          opciones: [
-            { nombre: 'Grabado', valores: ['Sin grabar', { texto: 'Solo dibujo', extra: 3 }, { texto: 'Solo nombre (máx. 2 palabras)', extra: 3 }, { texto: 'Dibujo + nombre', extra: 5 }, { texto: 'Solo frase (máx. 10 palabras)', extra: 5 }, { texto: 'Dibujo + frase', extra: 8 }] },
-            { nombre: 'Dibujo', valores: ['Jabalí', 'Ciervo', 'Corzo', 'Zorro', 'Podenco', 'Bretón'], siElige: ['Grabado', 1, 3, 5] },
-            { nombre: 'Nombre o frase', tipo: 'texto', placeholder: 'ej. Bar de papá', maximo: 70, siElige: ['Grabado', 2, 3, 4, 5] }
-          ] },
         { carrito: true, id: 'padre-vaso-termico', nombre: 'Vaso térmico · 600 ml', precio: '35 €', peso: 400, imagen: 'images/esencia-vasos.jpg',
           descripcion: 'Vaso térmico de 600 ml con tapa y grabado láser, en verde militar o negro mate. Eliges el dibujo y qué lleva debajo: un nombre o dedicatoria, la marca Esencia de Monte y Tradición o nada.',
           opciones: [
@@ -156,10 +149,10 @@ window.TEMPORADA_CONFIG = {
             { nombre: 'Dedicatoria', tipo: 'texto', placeholder: 'ej. Papá, gracias por tanto', maximo: 140, siElige: ['¿Añadimos una dedicatoria?', 1] }
           ] },
         { carrito: true, id: 'padre-abrebotellas-cesta', nombre: 'Abrebotellas de pared con cesta', precio: '20 €', peso: 500, imagen: 'images/abrebotellas_pared.jpg',
-          descripcion: 'Abrebotellas de pared en madera con mecanismo metálico y una cesta de rejilla debajo que recoge las chapas. Si quieres, lo personalizo con un texto, un dibujo o las dos cosas.',
+          descripcion: 'Abrebotellas de pared en madera con mecanismo metálico y una cesta de rejilla debajo que recoge las chapas. Si quieres, le grabo un nombre o una frase.',
           opciones: [
-            { nombre: '¿Lo personalizamos?', valores: ['No, tal cual', { texto: 'Sí, con grabado', extra: 5 }] },
-            { nombre: '¿Qué grabo? (texto, dibujo o ambos)', tipo: 'texto', placeholder: 'ej. "El bar de Toni" con una jarra de cerveza', maximo: 120, siElige: ['¿Lo personalizamos?', 1] }
+            { nombre: '¿Lo personalizamos?', valores: ['No, tal cual', { texto: 'Sí, con un nombre o una frase', extra: 5 }] },
+            { nombre: 'Nombre o frase a grabar', tipo: 'texto', placeholder: 'ej. El bar de Toni', maximo: 60, siElige: ['¿Lo personalizamos?', 1] }
           ] },
         { carrito: true, id: 'padre-lapiz', nombre: 'Lápiz de madera', precio: '8 €', peso: 20, imagen: 'images/esencia-lapiz-producto.jpg',
           descripcion: 'Para que no se quede nunca sin tinta y pueda sacarle punta con una navaja. Lápiz de madera con su nombre grabado al láser, incluido en el precio.',
