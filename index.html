@@ -81,6 +81,13 @@
     .cat-card .img-wrap { width: 100%; height: 280px; overflow: hidden; }
     .cat-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .cat-card:hover .img-wrap img { transform: scale(1.07); }
+    /* Tarjeta ancha (el taller): ocupa toda la fila, al final de «Mis categorías» */
+    .cat-card.cat-wide { grid-column: 1 / -1; }
+    .cat-card.cat-wide .img-wrap { height: 260px; }
+    .cat-card.cat-wide .img-wrap img { object-position: center 8%; }
+    .cat-card.cat-wide .cat-info { padding: 1.8rem 2.2rem 1.5rem; }
+    .cat-card.cat-wide .cat-info h3 { font-size: 1.5rem; }
+    @media (max-width: 640px) { .cat-card.cat-wide .img-wrap { height: 280px; } .cat-card.cat-wide .cat-info { padding: 1.5rem 1.5rem 1.2rem; } .cat-card.cat-wide .cat-info h3 { font-size: 1.25rem; } }
     .cat-card .cat-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1.5rem 1.2rem; background: linear-gradient(to top, rgba(90,58,26,0.88) 0%, rgba(90,58,26,0.4) 60%, transparent 100%); color: #fff; }
     .cat-info h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
     .cat-info p { font-size: 0.8rem; opacity: 0.9; font-weight: 400; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
@@ -465,21 +472,21 @@
       </div>
     </a>
 
-    <a href="el-taller.html" class="cat-card fade-in" id="cat-taller">
-      <div class="img-wrap"><img src="images/taller-obert.jpg?v=20261025" alt="Puerta del taller de MAMEMI con el cartel OBERT" onerror="this.style.display='none'; this.parentNode.style.background='var(--wood-deep)'"></div>
-      <div class="cat-info">
-        <h3>¿Quieres entrar en mi taller?</h3>
-        <p>Novedades · Colaboraciones · Encargos del día a día</p>
-        <span class="cat-arrow">Entrar →</span>
-      </div>
-    </a>
-
     <a href="mamemi-en-vuestras-manos.html" class="cat-card fade-in" id="cat-manos">
       <div class="img-wrap"><img src="images/entrega_02.jpg" alt="Mamemi en vuestras manos"></div>
       <div class="cat-info">
         <h3>Mamemi en vuestras manos</h3>
         <p>Vuestras sonrisas · Vuestras piezas</p>
         <span class="cat-arrow">Ver más →</span>
+      </div>
+    </a>
+
+    <a href="el-taller.html" class="cat-card cat-wide fade-in" id="cat-taller">
+      <div class="img-wrap"><img src="images/taller-obert.jpg?v=20261025" alt="Puerta del taller de MAMEMI con el cartel OBERT" onerror="this.style.display='none'; this.parentNode.style.background='var(--wood-deep)'"></div>
+      <div class="cat-info">
+        <h3>¿Quieres entrar en mi taller?</h3>
+        <p>Novedades · Colaboraciones · Encargos del día a día</p>
+        <span class="cat-arrow">Entrar →</span>
       </div>
     </a>
 
@@ -641,7 +648,7 @@
     if (s && t.subPortada) s.textContent = t.subPortada;
     // entre temporadas: la tarjeta pasa al final de «Mis categorías»
     var card = document.getElementById('cat-temporada');
-    if (t.portadaAlFinal && card && card.parentNode) card.parentNode.appendChild(card);
+    if (t.portadaAlFinal && card && card.parentNode) { var ancha = document.getElementById('cat-taller'); card.parentNode.insertBefore(card, ancha && ancha.parentNode === card.parentNode ? ancha : null); }
     // desplegable del menú: los productos de la temporada activa (se actualiza solo al cambiar de temporada)
     var dd = document.getElementById('navTemporada'), li = document.getElementById('navTemporadaLi');
     var n = 0;
