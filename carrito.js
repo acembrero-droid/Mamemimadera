@@ -65,7 +65,18 @@
     return ref;
   }
 
+  // ── Posavasos Viva la Vida: 15 €/u, y desde 4 (combinando diseños) 12 €/u ──
+  const POSAVASOS_IDS = ['vlv-posavasos-loro', 'vlv-posavasos-frida'];
+  const POSAVASOS_PRECIO = 15, POSAVASOS_PRECIO_DESDE4 = 12;
+  function ajustarPrecioPosavasos() {
+    const n = cart.reduce((t, i) => t + (POSAVASOS_IDS.indexOf(i.id) !== -1 ? i.qty : 0), 0);
+    const precio = n >= 4 ? POSAVASOS_PRECIO_DESDE4 : POSAVASOS_PRECIO;
+    cart.forEach(function (i) { if (POSAVASOS_IDS.indexOf(i.id) !== -1) i.price = precio; });
+  }
+  ajustarPrecioPosavasos();
+
   function saveCart() {
+    ajustarPrecioPosavasos();
     localStorage.setItem('mamemi_cart', JSON.stringify(cart));
     localStorage.setItem('mamemi_delivery', deliveryMode);
     updateCartBadge();

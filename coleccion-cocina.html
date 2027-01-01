@@ -219,7 +219,7 @@
       <div class="img-wrap"><img src="images/tablas_cocina.jpg" alt="Tablas de cocina"></div>
       <div class="cat-info">
         <h3>Tablas de cocina</h3>
-        <p>Otoño · Navidad · Mar · Montaña</p>
+        <p>Navidad · Viva la Vida · Otoño · Mar · Montaña</p>
         <span class="cat-arrow">Ver más →</span>
       </div>
     </a>
@@ -227,7 +227,15 @@
       <div class="img-wrap"><img src="images/tablas-grabadas-portada.jpg" alt="Tabla de cocina de madera con árbol grabado al láser, colgada en una pared de piedra" style="object-position:center 55%;"></div>
       <div class="cat-info">
         <h3>Tablas grabadas al láser</h3>
-        <p>Árbol · Ciervo · Dedicatoria opcional</p>
+        <p>Árbol · Silueta Florida · Ciervo · Dedicatoria opcional</p>
+        <span class="cat-arrow">Ver más →</span>
+      </div>
+    </a>
+    <a class="cat-card fade-in" onclick="showPage('posavasos'); return false;" href="#">
+      <div class="img-wrap"><img src="images/viva-la-vida/pack-posavasos.jpg" alt="Posavasos Naturaleza y Viva la Vida"></div>
+      <div class="cat-info">
+        <h3>Posavasos</h3>
+        <p>Naturaleza · Viva la Vida · Desde 4, a 12 € cada uno</p>
         <span class="cat-arrow">Ver más →</span>
       </div>
     </a>
@@ -290,6 +298,45 @@
         </div>
         <button class="btn-add-cart" onclick="addCartTabla('invierno')">Añadir al carrito</button>
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20Navidad" class="btn-contact btn-invierno" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" id="tabla-viva-la-vida">
+      <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grande.jpg?v=2')">
+        <img src="images/viva-la-vida/tabla-grande.jpg?v=2" alt="Tabla grande Viva la Vida decorada con decoupage de flores, mariposas y un retrato con corona de flores" style="object-position:center;">
+        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Tablas de cocina</p>
+        <h3>Tabla grande · Viva la Vida</h3>
+        <p class="product-desc">Tabla de presentación de 33 × 20 cm decorada a mano con decoupage con el diseño Viva la Vida: flores, mariposas y un retrato con corona de flores. Al ser madera natural, los tonos de las vetas pueden variar, así que cada tabla es única. <a href="viva-la-vida.html" style="color:var(--mint-dark);font-weight:700;">Ver toda la colección Viva la Vida →</a></p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">45 € / u</span></div>
+          <div class="price-row"><span>Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+          <div class="price-row"><span>Medidas</span><span class="amount">33 × 20 cm</span></div>
+          <p class="price-note">✦ IVA incluido · Precio por unidad</p>
+        </div>
+        <button class="btn-personalize" data-abrir="Añadir dedicatoria " data-cerrar="Ocultar dedicatoria " onclick="togglePersonalize(this)">Añadir dedicatoria <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">¿Quieres añadir una dedicatoria en la tabla?</label>
+            <select id="opt-tabla-vlvgrande-dedicatoria" class="opt-input" onchange="updateTablaDedicatoria('vlvgrande')">
+              <option value="no">No</option>
+              <option value="si">Sí (+5 €)</option>
+            </select>
+          </div>
+          <div id="tabla-vlvgrande-dedicatoria-wrap" class="opt-row" style="display:none;">
+            <label class="opt-label">Texto de la dedicatoria (máx. 20 palabras)</label>
+            <textarea id="opt-tabla-vlvgrande-texto" class="opt-input" rows="2" placeholder="ej. Para ti, que llenas la casa de color" oninput="tablaWordCount('vlvgrande')"></textarea>
+            <p class="opt-counter" id="tabla-vlvgrande-counter">0 / 20 palabras</p>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="opt-tabla-vlvgrande-total">45 €</strong></div>
+        </div>
+        </div></div>
+        <button class="btn-add-cart" onclick="addCartTabla('vlvgrande')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20Tabla%20grande%20%C2%B7%20Viva%20la%20Vida" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
 
@@ -419,11 +466,75 @@
   <div class="cs-section" style="padding: 2rem 0 0;">
     <h3 class="cs-title">✦ Próximamente más productos en Tablas de cocina ✦</h3>
     <div class="cs-grid">
-      <div class="cs-card fade-in"><h3>Posavasos</h3><p>Madera y porcelana</p><span class="cs-badge">Próximamente</span></div>
       <div class="cs-card fade-in"><h3>Salero y pimentero</h3><p>Diseño exclusivo</p><span class="cs-badge">Próximamente</span></div>
       <div class="cs-card fade-in"><h3>Pack tabla + accesorios</h3><p>Set completo</p><span class="cs-badge">Próximamente</span></div>
     </div>
   </div>
+</div>
+
+<!-- POSAVASOS PAGE -->
+<div class="product-page" id="page-posavasos">
+  <button class="back-btn" onclick="showGrid()">← Volver a Colección Cocina</button>
+  <p style="text-align:center;color:var(--text-mid);font-size:0.92rem;margin:-0.5rem auto 1.8rem;max-width:560px;line-height:1.7;">Posavasos de madera decorados a mano con decoupage y acabado de resina UV. <strong>Desde 4 posavasos, a 12 € cada uno</strong>: puedes combinar los diseños.</p>
+  <div class="products-grid">
+    <div class="product-card fade-in" id="posavasos-naturaleza">
+      <div class="product-img" onclick="openLightbox('images/viva-la-vida/posavasos-loro.jpg')">
+        <img src="images/viva-la-vida/posavasos-loro.jpg" alt="Posavasos redondo Naturaleza con un loro en vuelo, flores y una mariposa">
+        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Posavasos</p>
+        <h3>Posavasos · Naturaleza</h3>
+        <p class="product-desc">Posavasos redondo de madera, pintado en blanco y decorado a mano con decoupage: un loro en vuelo entre flores y mariposas. La cara decorada lleva un acabado de resina UV y la trasera, barniz.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">15 €</span></div>
+          <div class="price-row"><span>Desde 4 posavasos (combinables)</span><span class="amount">12 € / u</span></div>
+          <p class="price-note">✦ IVA incluido · El descuento se aplica solo en el carrito</p>
+        </div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">Cantidad</label>
+            <input type="number" id="posa-loro-qty" class="opt-input" min="1" max="20" value="1" oninput="updatePosavasos('loro')">
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="posa-loro-total">15 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addCartPosavasos('loro')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20los%20posavasos%20Viva%20la%20Vida" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" id="posavasos-viva-la-vida">
+      <div class="product-img" onclick="openLightbox('images/viva-la-vida/posavasos-frida.jpg')">
+        <img src="images/viva-la-vida/posavasos-frida.jpg" alt="Posavasos cuadrado con el diseño Viva la Vida: retrato con corona de flores">
+        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Posavasos</p>
+        <h3>Posavasos · Viva la Vida</h3>
+        <p class="product-desc">Posavasos cuadrado de madera, pintado en blanco y decorado a mano con decoupage con el diseño Viva la Vida, el mismo de la tabla grande. La cara decorada lleva un acabado de resina UV y la trasera, barniz.</p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">15 €</span></div>
+          <div class="price-row"><span>Desde 4 posavasos (combinables)</span><span class="amount">12 € / u</span></div>
+          <p class="price-note">✦ IVA incluido · El descuento se aplica solo en el carrito</p>
+        </div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">Cantidad</label>
+            <input type="number" id="posa-frida-qty" class="opt-input" min="1" max="20" value="1" oninput="updatePosavasos('frida')">
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="posa-frida-total">15 €</strong></div>
+        </div>
+        <button class="btn-add-cart" onclick="addCartPosavasos('frida')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesan%20los%20posavasos%20Viva%20la%20Vida" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
+  </div>
+  <a href="viva-la-vida.html" class="vlv-banda" style="display:flex;align-items:center;gap:1rem;max-width:760px;margin:2.5rem auto 0;background:#fff;border:1.5px solid var(--wood-light);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 4px 16px var(--shadow);">
+    <img src="images/viva-la-vida/pack-mesa.jpg?v=2" alt="Tabla grande con dos posavasos" style="width:120px;height:110px;object-fit:cover;flex-shrink:0;">
+    <span style="padding:0.8rem 1rem 0.8rem 0;color:var(--text-mid);font-size:0.9rem;line-height:1.5;"><strong style="font-family:'Playfair Display',serif;color:var(--wood-deep);font-size:1.05rem;">¿Con tabla a juego?</strong><br>Mira el pack mesa de la colección Viva la Vida →</span>
+  </a>
 </div>
 
 <!-- TABLAS GRABADAS AL LÁSER PAGE -->
@@ -471,6 +582,45 @@
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20%C3%81rbol%20grabada%20al%20l%C3%A1ser" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
+    <div class="product-card fade-in" id="tabla-silueta-florida">
+      <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grabada.jpg?v=2')">
+        <img src="images/viva-la-vida/tabla-grabada.jpg?v=2" alt="Tabla de madera con la Silueta Florida grabada al láser, flores secas, yute y tarjeta" style="object-position:center 60%;">
+        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="zoom-icon">🔍</span>
+      </div>
+      <div class="product-body">
+        <p class="product-cat">Colección Cocina · Tablas grabadas al láser</p>
+        <h3>Tabla grabada · Silueta Florida</h3>
+        <p class="product-desc">Tabla de presentación de 26,5 × 16 cm con la Silueta Florida grabada al láser. Se entrega decorada con flores secas, cuerda de yute y la tarjeta de la colección. Al ser madera natural, los tonos de las vetas pueden variar, así que cada tabla es única. <a href="viva-la-vida.html" style="color:var(--mint-dark);font-weight:700;">Ver toda la colección Viva la Vida →</a></p>
+        <div class="price-block">
+          <div class="price-row"><span>Precio por unidad</span><span class="amount">29 € / u</span></div>
+          <div class="price-row"><span>Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+          <div class="price-row"><span>Medidas</span><span class="amount">26,5 × 16 cm</span></div>
+          <p class="price-note">✦ IVA incluido · Precio por unidad</p>
+        </div>
+        <button class="btn-personalize" data-abrir="Añadir dedicatoria " data-cerrar="Ocultar dedicatoria " onclick="togglePersonalize(this)">Añadir dedicatoria <span class="chev">▾</span></button>
+        <div class="product-collapsible"><div>
+        <div class="product-options">
+          <div class="opt-row">
+            <label class="opt-label">¿Quieres añadir una dedicatoria en la tabla?</label>
+            <select id="opt-tabla-vlvgrabada-dedicatoria" class="opt-input" onchange="updateTablaDedicatoria('vlvgrabada')">
+              <option value="no">No</option>
+              <option value="si">Sí (+5 €)</option>
+            </select>
+          </div>
+          <div id="tabla-vlvgrabada-dedicatoria-wrap" class="opt-row" style="display:none;">
+            <label class="opt-label">Texto de la dedicatoria (máx. 20 palabras)</label>
+            <textarea id="opt-tabla-vlvgrabada-texto" class="opt-input" rows="2" placeholder="ej. Para ti, que llenas la casa de color" oninput="tablaWordCount('vlvgrabada')"></textarea>
+            <p class="opt-counter" id="tabla-vlvgrabada-counter">0 / 20 palabras</p>
+          </div>
+          <div class="opt-price-row"><span>Total:</span><strong id="opt-tabla-vlvgrabada-total">29 €</strong></div>
+        </div>
+        </div></div>
+        <button class="btn-add-cart" onclick="addCartTabla('vlvgrabada')">Añadir al carrito</button>
+        <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20Tabla%20grabada%20%C2%B7%20Silueta%20Florida" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+      </div>
+    </div>
+
     <div class="product-card invierno fade-in" id="tabla-ciervo">
       <div class="product-img" onclick="openLightbox('images/tabla-ciervo-navidad.jpg')">
         <img src="images/tabla-ciervo-navidad.jpg" alt="Tabla de cocina con un ciervo grabado al láser, cuerda de yute con abalorios de madera y decoración navideña" style="object-position:center 62%;">
@@ -643,7 +793,7 @@
     document.querySelectorAll('.product-page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const pageLabels = { 'mar-montana': 'Tablas de cocina', 'tablas-grabadas': 'Tablas grabadas al láser', 'mesa': 'Mamemi en la mesa', 'abrepared': 'Abrebotellas de pared' };
+    const pageLabels = { 'mar-montana': 'Tablas de cocina', 'tablas-grabadas': 'Tablas grabadas al láser', 'mesa': 'Mamemi en la mesa', 'abrepared': 'Abrebotellas de pared', 'posavasos': 'Posavasos' };
     document.getElementById('breadcrumb').innerHTML = '<a href="index.html">Inicio</a> · <a href="#" onclick="showGrid();return false;">Colección Cocina</a> · ' + pageLabels[id];
   }
   function showGrid() {
@@ -655,10 +805,10 @@
   // Apertura directa desde el menú de la portada: #tablas, #mesa, #abrepared (y #tabla-navidad abre la tabla de Navidad)
   (function () {
     const h = location.hash.replace('#', '');
-    const mapa = { tablas: 'mar-montana', 'tablas-grabadas': 'tablas-grabadas', 'tabla-arbol': 'tablas-grabadas', 'tabla-ciervo': 'tablas-grabadas', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared' };
+    const mapa = { tablas: 'mar-montana', 'tablas-grabadas': 'tablas-grabadas', 'tabla-arbol': 'tablas-grabadas', 'tabla-ciervo': 'tablas-grabadas', 'tabla-navidad': 'mar-montana', mesa: 'mesa', abrepared: 'abrepared', posavasos: 'posavasos', 'tabla-viva-la-vida': 'mar-montana', 'tabla-silueta-florida': 'tablas-grabadas', 'posavasos-naturaleza': 'posavasos', 'posavasos-viva-la-vida': 'posavasos' };
     if (!mapa[h]) return;
     showPage(mapa[h]);
-    if (h === 'tabla-navidad') setTimeout(function () { const el = document.getElementById('tabla-navidad'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
+    if (h !== mapa[h] && document.getElementById(h) && h !== 'tablas') setTimeout(function () { const el = document.getElementById(h); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
   })();
 
   let lightboxImages = [];
@@ -715,12 +865,26 @@
     addToCart({ id: 'servilletero-' + Date.now(), name, price: parseFloat(price), qty: 1, peso, options: { Cantidad: q + ' u' } });
   }
 
+  // ── POSAVASOS (Viva la Vida): 15 €/u, desde 4 combinados 12 €/u (el carrito lo aplica solo) ──
+  const posavasosData = {
+    loro: { id: 'vlv-posavasos-loro', name: 'Posavasos · Naturaleza (redondo)', peso: 60 },
+    frida: { id: 'vlv-posavasos-frida', name: 'Posavasos · Viva la Vida (cuadrado)', peso: 60 }
+  };
+  function posaQty(tipo) { return Math.max(1, Math.min(20, parseInt(document.getElementById('posa-' + tipo + '-qty').value) || 1)); }
+  function updatePosavasos(tipo) { const q = posaQty(tipo); document.getElementById('posa-' + tipo + '-total').textContent = (q * (q >= 4 ? 12 : 15)) + ' €'; }
+  function addCartPosavasos(tipo) {
+    const d = posavasosData[tipo];
+    addToCart({ id: d.id, name: d.name, price: 15, qty: posaQty(tipo), peso: d.peso, options: {} });
+  }
+
   // ── TABLAS DE COCINA: DEDICATORIA ──
   const tablaData = {
     mar: { id: 'tabla-mar', name: 'Tabla de cocina · Mar', price: 32, peso: 680 },
     montana: { id: 'tabla-montana', name: 'Tabla de cocina · Montaña', price: 32, peso: 680 },
     otono: { id: 'tabla-otono', name: 'Tabla de cocina · Otoño', price: 32, peso: 680 },
     invierno: { id: 'tabla-invierno', name: 'Tabla de cocina · Navidad', price: 32, peso: 680 },
+    vlvgrande: { id: 'vlv-tabla-grande', name: 'Tabla grande · Viva la Vida', price: 45, peso: 900 },
+    vlvgrabada: { id: 'vlv-tabla-grabada', name: 'Tabla grabada · Silueta Florida', price: 29, peso: 680 },
     ciervo: { id: 'tabla-ciervo', name: 'Tabla de cocina · Ciervo', price: 29, peso: 680 },
     arbol: { id: 'tabla-arbol', name: 'Tabla de cocina · Árbol (grabada al láser)', price: 29, peso: 680 }
   };
@@ -853,7 +1017,7 @@
   })();
 </script>
 <script src="cookies-banner.js"></script>
-<script src="carrito.js?v=20270101a"></script>
+<script src="carrito.js?v=20270101b"></script>
 <script src="compartir-producto.js?v=20261112a"></script>
 <script>
 // Si llegas desde "También te puede gustar" de Regalos Únicos, aparece un botón para volver allí.
