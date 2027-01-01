@@ -23,7 +23,18 @@
     'tabla-mar': 2,
     'tabla-otono': 2,
     'tabla-invierno': 2,
-    'collar-luna-negra': 0
+    'collar-luna-negra': 0,
+    // Colección Viva la Vida (el aviso «Últimas N» solo sale con 3 o menos).
+    // Los packs comparten unidades: el pack mesa y el dúo cuentan como tabla grande, y el pack paseo como la tote elegida.
+    'vlv-tabla-grande': 10,
+    'vlv-tabla-grabada': 10,
+    'vlv-posavasos-loro': 20,
+    'vlv-posavasos-frida': 10,
+    'vlv-mochila': 2,
+    'vlv-bolsita-grande': 0,
+    'vlv-bolsita-pequena': 0,
+    'vlv-tote-pompones': 5,
+    'vlv-tote-retratos': 5
   };
   window.STOCK_LIMITE = STOCK_LIMITE;
   function limiteDe(id) { return Object.prototype.hasOwnProperty.call(STOCK_LIMITE, id) ? STOCK_LIMITE[id] : undefined; }
@@ -595,7 +606,7 @@
           <div class="cart-item-info">
             <p class="cart-item-name">${esc(item.name)}</p>
             ${optStr ? `<div class="cart-item-opts">${optStr}</div>` : ''}
-            <p class="cart-item-price">${item.price.toFixed(2)} € / u${limiteDe(item.id) !== undefined && limiteDe(item.id) > 0 ? ' · <span class="cart-item-stock">Últimas ' + limiteDe(item.id) + ' unidades</span>' : ''}</p>
+            <p class="cart-item-price">${item.price.toFixed(2)} € / u${limiteDe(item.id) !== undefined && limiteDe(item.id) > 0 && limiteDe(item.id) <= 5 ? ' · <span class="cart-item-stock">Últimas ' + limiteDe(item.id) + ' unidades</span>' : ''}</p>
           </div>
           <div class="cart-item-controls">
             <button onclick="updateQty(${i}, ${item.qty - 1})">−</button>

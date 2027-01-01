@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Viva la Vida – MAMEMI Madera</title>
+  <meta name="description" content="Colección Viva la Vida: tablas, posavasos, llaveros y mochilas hechos a mano, llenos de flores, color y alas para volar. MAMEMI Madera.">
+  <link rel="canonical" href="https://mamemimadera.es/viva-la-vida.html">
+  <meta property="og:title" content="Colección Viva la Vida – MAMEMI Madera">
+  <meta property="og:image" content="https://mamemimadera.es/images/viva-la-vida-portada.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --wood-light: #f5e9d6; --wood-mid: #d4a96a; --wood-dark: #8b5e3c;
+      --wood-deep: #5a3a1a; --mint: #a8c5b5; --mint-light: #e0ede8;
+      --mint-dark: #6a9e8a; --cream: #fdf8f0; --cream2: #f9f2e4;
+      --text: #3a2510; --text-mid: #6b4c2a; --shadow: rgba(90,58,26,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+    nav { position: fixed; top: 0; width: 100%; z-index: 200; background: rgba(253,248,240,0.97); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--wood-light); box-shadow: 0 2px 20px var(--shadow); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 70px; }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-logo img { height: 48px; width: auto; object-fit: contain; display: block; max-width: 160px; }
+    .nav-back { text-decoration: none; color: var(--text-mid); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-back:hover { color: var(--mint-dark); }
+    .nav-cta { background: var(--wood-dark); color: #fff; border-radius: 30px; padding: 0.5rem 1.2rem; text-decoration: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.25s; }
+    .nav-cta:hover { background: var(--mint-dark); }
+    .page-hero { padding: 110px 2rem 3rem; background: var(--mint-light); text-align: center; }
+    .breadcrumb { font-size: 0.75rem; color: var(--text-mid); margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+    .breadcrumb a { color: var(--mint-dark); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--wood-deep); margin-bottom: 0.8rem; }
+    .page-hero p { max-width: 580px; margin: 0 auto; color: var(--text-mid); font-size: 1rem; line-height: 1.8; font-weight: 300; }
+    .divider { width: 50px; height: 2px; background: var(--wood-mid); margin: 1rem auto; border-radius: 2px; }
+    .cat-section { padding: 4rem 2rem 5rem; }
+    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mint-dark); text-align: center; margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--wood-deep); text-align: center; margin-bottom: 0.5rem; }
+    .cat-divider { width: 50px; height: 2px; background: var(--wood-mid); margin: 0.6rem auto 2.5rem; border-radius: 2px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
+    .cat-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 20px var(--shadow); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: block; }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px var(--shadow); }
+    .cat-card .img-wrap { width: 100%; height: 260px; overflow: hidden; }
+    .cat-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .cat-card:hover .img-wrap img { transform: scale(1.07); }
+    .cat-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1.5rem 1.2rem; background: linear-gradient(to top, rgba(90,58,26,0.88) 0%, rgba(90,58,26,0.4) 60%, transparent 100%); color: #fff; }
+    .cat-info h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.25rem; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+    .cat-info p { font-size: 0.78rem; opacity: 0.9; font-weight: 400; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .cat-arrow { display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); border-radius: 30px; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700; backdrop-filter: blur(4px); transition: background 0.25s; }
+    .cat-card:hover .cat-arrow { background: var(--mint-dark); }
+    .product-page { display: none; padding: 2rem 2rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .product-page.active { display: block; }
+    .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 1.5px solid var(--wood-mid); color: var(--wood-dark); border-radius: 30px; padding: 0.5rem 1.2rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-bottom: 2rem; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+    .back-btn:hover { background: var(--wood-light); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.8rem; align-items: start; }
+    @media (max-width: 640px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+    .product-card { background: #fff; border-radius: 20px; border: 1.5px solid var(--wood-light); overflow: hidden; box-shadow: 0 4px 20px var(--shadow); transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px var(--shadow); }
+    .product-img { position: relative; height: 250px; overflow: hidden; cursor: zoom-in; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .product-card:hover .product-img img { transform: scale(1.06); }
+    .zoom-icon { position: absolute; bottom: 0.8rem; right: 0.8rem; background: rgba(253,248,240,0.9); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1rem; opacity: 0; transition: opacity 0.25s; }
+    .product-card:hover .zoom-icon { opacity: 1; }
+    .personalizable-badge { position: absolute; top: 0.8rem; left: 0.8rem; background: var(--mint-dark); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 20px; }
+    .limited-badge { position: absolute; top: 0.8rem; left: 0.8rem; background: var(--wood-dark); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 20px; }
+    .product-body { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+    .product-cat { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mint-dark); }
+    .product-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--wood-deep); }
+    .product-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.75; font-weight: 300; flex: 1; }
+    .price-block { margin-top: 0.5rem; border-top: 1px dashed var(--wood-light); padding-top: 0.7rem; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; color: var(--text-mid); padding: 0.25rem 0; border-bottom: 1px dashed var(--wood-light); }
+    .price-row:last-of-type { border-bottom: none; }
+    .price-row .amount { font-weight: 700; color: var(--wood-dark); font-size: 0.92rem; }
+    .price-note { font-size: 0.73rem; color: var(--text-mid); font-style: italic; margin-top: 0.4rem; line-height: 1.5; }
+    .price-alert { font-size: 0.78rem; color: var(--wood-dark); font-weight: 600; background: var(--wood-light); border-radius: 8px; padding: 0.5rem 0.75rem; margin-top: 0.5rem; line-height: 1.5; }
+    .btn-contact { display: block; text-align: center; margin-top: 0.9rem; background: var(--wood-dark); color: #fff; border-radius: 30px; padding: 0.65rem 1rem; text-decoration: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.25s; }
+    .btn-contact:hover { background: var(--mint-dark); }
+    .mini-carousel { position: relative; width: 100%; overflow: hidden; }
+    .mini-track { display: flex; transition: transform 0.4s ease; }
+    .mini-track img { width: 100%; height: 250px; object-fit: cover; flex-shrink: 0; cursor: zoom-in; }
+    .mc-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(253,248,240,0.9); border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 1.1rem; cursor: pointer; z-index: 10; box-shadow: 0 2px 8px var(--shadow); }
+    .mc-prev { left: 0.5rem; } .mc-next { right: 0.5rem; }
+    .mc-dots { position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.35rem; }
+    .mc-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.6); cursor: pointer; transition: background 0.2s; }
+    .mc-dot.active { background: #fff; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; padding: 1rem; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-close { position: fixed; top: 1.2rem; right: 1.5rem; color: #fff; font-size: 2rem; cursor: pointer; background: rgba(255,255,255,0.15); border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 2rem; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1001; transition: background 0.2s; }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-nav.prev { left: 1rem; }
+    .lightbox-nav.next { right: 1rem; }
+    @media (max-width: 640px) { .lightbox-nav { width: 42px; height: 42px; font-size: 1.6rem; } .lightbox-nav.prev { left: 0.4rem; } .lightbox-nav.next { right: 0.4rem; } }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    footer { background: var(--wood-deep); color: rgba(253,248,240,0.4); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer img { height: 36px; opacity: 0.6; filter: invert(1); }
+    footer a { color: rgba(253,248,240,0.4); text-decoration: none; }
+    footer a:hover { color: var(--mint); }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      nav { padding: 0 0.8rem; }
+      .nav-actions { gap: 0.4rem; }
+      .nav-back { font-size: 0.7rem; }
+      .nav-cta { padding: 0.45rem 0.8rem !important; font-size: 0.68rem !important; }
+      .cart-btn { padding: 0.45rem 0.8rem; font-size: 0.68rem; }
+      .cat-grid, .products-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 380px) { .nav-back { display: none; } }
+    .btn-add-cart { display: block; width: 100%; margin-top: 0.6rem; padding: 0.65rem 1rem; background: var(--mint-dark); color: #fff; border: none; border-radius: 30px; font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.25s; }
+    .btn-add-cart:hover { background: var(--wood-dark); }
+    .product-options { background: var(--cream2); border-radius: 10px; padding: 0.8rem 1rem; margin-top: 0.5rem; border: 1.5px solid var(--wood-light); }
+    .opt-row { margin-bottom: 0.5rem; }
+    .opt-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--wood-dark); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .opt-row select { width: 100%; padding: 0.4rem 0.6rem; border-radius: 7px; border: 1.5px solid var(--wood-mid); background: #fff; font-family: 'Nunito', sans-serif; font-size: 0.82rem; color: var(--text); cursor: pointer; outline: none; }
+    .opt-row select:focus { border-color: var(--mint-dark); }
+    .opt-input { width: 100%; margin-top: 0.35rem; padding: 0.4rem 0.6rem; border-radius: 7px; border: 1.5px solid var(--mint-dark); font-family: 'Nunito', sans-serif; font-size: 0.82rem; color: var(--text); outline: none; box-sizing: border-box; }
+    .opt-price-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-mid); border-top: 1px dashed var(--wood-light); padding-top: 0.5rem; margin-top: 0.3rem; }
+    .opt-price-row strong { color: var(--wood-dark); font-size: 1rem; }
+    .cart-btn { background: #6a9e8a; color: #fff; border: none !important; outline: none !important; border-radius: 30px; padding: 0.5rem 1.2rem; font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: background 0.25s; letter-spacing: 0.08em; text-transform: uppercase; position: relative; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+    .cart-btn:hover { background: #4d8a72; }
+    .cart-btn:focus { outline: none !important; box-shadow: none !important; border: none !important; }
+    .cart-btn:active { outline: none !important; }
+    .btn-personalize { display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; margin-top: 0.7rem; padding: 0.65rem 1rem; background: #fff; color: var(--wood-dark); border: 1.5px solid var(--wood-mid); border-radius: 30px; font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+    .btn-personalize:hover { background: var(--wood-light); }
+    .btn-personalize .chev { display: inline-block; transition: transform 0.3s ease; font-size: 0.7rem; }
+    .product-card.expanded .btn-personalize .chev { transform: rotate(180deg); }
+    .product-card.expanded .btn-personalize { background: var(--wood-light); }
+    .product-collapsible { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s ease, opacity 0.3s ease; }
+    .product-collapsible > div { overflow: hidden; }
+    .product-card.expanded .product-collapsible { grid-template-rows: 1fr; opacity: 1; }
+  
+        /* ---------- VIVA LA VIDA ---------- */
+    .product-card > * { min-width: 0; }
+    .hu-wrap { max-width: 1100px; margin: 0 auto; }
+    .hu-wrap .product-img { height: auto; aspect-ratio: 5 / 4; background: var(--cream); }
+    .hu-wrap .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .product-body .hu-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
+    .price-display { display: flex; justify-content: space-between; align-items: center; padding: 0.15rem 0; }
+    .price-display .label { font-size: 0.82rem; color: var(--text-mid); }
+    .price-display .amount { font-weight: 700; color: var(--wood-dark); font-size: 1rem; }
+    .vlv-ahorro { font-size: 0.78rem; color: var(--mint-dark); margin-top: 0.35rem; }
+    .vlv-ahorro strong { color: var(--wood-dark); }
+    .product-options { background: var(--cream2); border-radius: 10px; padding: 0.9rem 1rem 0.4rem; border: 1.5px solid var(--wood-light); margin-bottom: 0.6rem; }
+    .opt-note { font-size: 0.72rem; color: var(--text-mid); margin-top: 0.3rem; }
+    .field-required { border-color: #b3261e !important; }
+    .hu-msg { color: #b3261e; font-size: 0.85rem; min-height: 1.2rem; }
+    .hu-sub { max-width: 600px; margin: -1.4rem auto 2rem; text-align: center; color: var(--text-mid); font-size: 0.92rem; line-height: 1.7; font-weight: 300; }
+    .hu-nota { max-width: 760px; margin: 2.5rem auto 0; text-align: center; font-size: 0.88rem; color: var(--text-mid); }
+    .hu-nota a { color: var(--mint-dark); font-weight: 700; }
+    .vlv-cats { max-width: 900px; grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px) { .vlv-cats { grid-template-columns: 1fr; } }
+    .vlv-prox { border-radius: 20px; border: 2px dashed var(--wood-mid); background: var(--cream2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.5rem; min-height: 200px; color: var(--text-mid); }
+    .vlv-prox .tag { background: var(--wood-dark); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 0.8rem; }
+    .vlv-prox h3 { font-family: 'Playfair Display', serif; color: var(--wood-deep); font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .vlv-prox p { font-size: 0.85rem; }
+    .vlv-frase { font-family: 'Playfair Display', serif; font-style: italic; color: var(--wood-dark); margin-top: 1rem !important; font-size: 1.05rem !important; }
+    .limited-badge { z-index: 2; }
+    .agotado-sign { display: none; position: absolute; top: 30px; right: -50px; z-index: 3; width: 210px; transform: rotate(45deg); background: var(--wood-dark); text-align: center; padding: 0.3rem 0; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+    .agotado-title { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.15; }
+    .agotado-sub { display: block; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.88); }
+    .vlv-card.agotado .agotado-sign { display: block; }
+    .vlv-card.agotado .product-img img { filter: grayscale(0.35) brightness(0.95); }
+    .vlv-card.agotado .vlv-buy { display: none; }
+    .vlv-card.agotado .vlv-aviso { display: block !important; margin-top: 0.6rem; }
+  </style>
+  <link rel="icon" type="image/png" href="/images/favicon-mamemi.png">
+  <link rel="apple-touch-icon" href="/images/favicon-mamemi.png">
+<link rel="stylesheet" href="mamemi-fotos.css?v=20261211a">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="MAMEMI Madera"></a>
+  <a href="index.html" class="nav-back">← Inicio</a>
+  <div class="nav-actions">
+    <a href="https://wa.me/34622562499?text=Hola!%20Tengo%20una%20duda" target="_blank" class="nav-cta">¿Hablamos?</a>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Carrito <span class="cart-badge">0</span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <p class="breadcrumb" id="breadcrumb"><a href="index.html">Inicio</a> · Viva la Vida</p>
+  <h1>Viva la Vida</h1>
+  <div class="divider"></div>
+  <p>Una colección llena de color, flores y alas para volar. Piezas hechas a mano para la cocina, para llevar contigo y para regalar.</p>
+  <p class="vlv-frase">«Pies, ¿para qué los quiero si tengo alas para volar?»</p>
+</div>
+
+<section class="cat-section" id="vlv-portada">
+  <div class="hu-wrap">
+    <p class="section-label">Colección</p>
+    <h2 class="section-title">¿Qué te apetece ver?</h2>
+    <div class="cat-divider"></div>
+    <div class="cat-grid vlv-cats">
+      <a href="#cocina" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/tabla-grande.jpg?v=2" alt="Tabla grande de decoupage de la colección"></div>
+        <div class="cat-info">
+          <h3>Cocina</h3>
+          <p>Tablas y posavasos decorados a mano</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
+      <a href="#llaveros" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/llaveros.jpg" alt="Llaveros de madera grabados de la colección"></div>
+        <div class="cat-info">
+          <h3>Llaveros</h3>
+          <p>Colibrí o Silueta Florida, con tu borla y tu nombre</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
+      <a href="#decoracion" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/colibri.jpg" alt="Colibrí de madera pintado a mano"></div>
+        <div class="cat-info">
+          <h3>Decoración</h3>
+          <p>Colibrí pintado a mano, alas para volar</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
+      <a href="#bolsos" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/mochila.jpg" alt="Mochila de la colección"></div>
+        <div class="cat-info">
+          <h3>Bolsos</h3>
+          <p>Tote bags, mochila y bolsitas hechas a mano</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
+      <a href="#packs" class="cat-card fade-in visible">
+        <div class="img-wrap"><img src="images/viva-la-vida/pack-mesa.jpg?v=2" alt="Tabla grande con dos posavasos"></div>
+        <div class="cat-info">
+          <h3>Packs</h3>
+          <p>Combina piezas y ahorra</p>
+          <span class="cat-arrow">Ver más →</span>
+        </div>
+      </a>
+      <div class="vlv-prox fade-in visible">
+        <span class="tag">Próximamente</span>
+        <h3>Collares y pulseras</h3>
+        <p>Hechos a mano para completar la colección. Muy pronto, aquí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="product-page" id="pp-cocina">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="cocina" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Cocina</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Tablas y posavasos decorados a mano, para poner la mesa con color.</p>
+    <div class="products-grid">
+      <div class="product-card vlv-card fade-in visible" id="tabla-grande" data-id="vlv-tabla-grande" data-name="Viva la Vida · Tabla grande" data-price="45" data-peso="900">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grande.jpg?v=2')">
+          <img src="images/viva-la-vida/tabla-grande.jpg?v=2" alt="Tabla grande de madera decorada con decoupage de flores, mariposas y un retrato con corona de flores" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Cocina</p>
+          <h3>Tabla grande · Decoupage</h3>
+          <p class="hu-desc">Tabla de presentación de 33 × 20 cm decorada a mano con decoupage: flores, mariposas y un retrato con corona de flores. La parte decorada está protegida con barniz apto para alimentos. Al ser madera natural, los tonos de las vetas pueden variar, así que cada tabla es única.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">45 €</span></div>
+            <div class="price-display"><span class="label">Medidas</span><span class="amount">33 × 20 cm</span></div>
+            <div class="price-display"><span class="label">Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="10" value="1">
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Añadimos una dedicatoria grabada?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="5">Sí (+5 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <textarea class="opt-input" rows="2" data-opt="Dedicatoria" data-maxwords="20" placeholder="ej. Para ti, que llenas la casa de color"></textarea>
+                <p class="opt-note">Máximo 20 palabras.</p>
+              </div>
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>45 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20tabla%20grande%20de%20decoupage%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20tabla%20grande%20de%20decoupage%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="tabla-grabada" data-id="vlv-tabla-grabada" data-name="Viva la Vida · Tabla grabada" data-price="29" data-peso="680">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grabada.jpg?v=2')">
+          <img src="images/viva-la-vida/tabla-grabada.jpg?v=2" style="object-position:center 60%;" alt="Tabla de madera con una mujer con corona de flores grabada al láser" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Cocina</p>
+          <h3>Tabla grabada · Silueta Florida</h3>
+          <p class="hu-desc">Tabla de presentación de 26,5 × 16 cm con una mujer con corona de flores grabada al láser. Se entrega decorada con flores secas, cuerda de yute y la tarjeta de la colección. Al ser madera natural, los tonos de las vetas pueden variar, así que cada tabla es única.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">29 €</span></div>
+            <div class="price-display"><span class="label">Medidas</span><span class="amount">26,5 × 16 cm</span></div>
+            <div class="price-display"><span class="label">Dedicatoria grabada</span><span class="amount">+ 5 €</span></div>
+            <p class="price-note">✦ IVA incluido · Incluye flores secas, yute y tarjeta</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="10" value="1">
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Añadimos una dedicatoria grabada?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="5">Sí (+5 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <textarea class="opt-input" rows="2" data-opt="Dedicatoria" data-maxwords="20" placeholder="ej. Para ti, que llenas la casa de color"></textarea>
+                <p class="opt-note">Máximo 20 palabras.</p>
+              </div>
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>29 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20tabla%20grabada%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20tabla%20grabada%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="posavasos-loro" data-id="vlv-posavasos-loro" data-name="Viva la Vida · Posavasos Naturaleza (redondo)" data-price="15" data-peso="60">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/posavasos-loro.jpg')">
+          <img src="images/viva-la-vida/posavasos-loro.jpg" alt="Posavasos redondo con un loro en vuelo, flores y una mariposa" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Cocina</p>
+          <h3>Posavasos · Naturaleza</h3>
+          <p class="hu-desc">Posavasos redondo de madera (diseño Naturaleza), pintado en blanco y decorado a mano con decoupage: un loro en vuelo entre flores y mariposas. La cara decorada lleva un acabado de resina UV y la trasera, barniz.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">15 €</span></div>
+            <p class="price-note">✦ IVA incluido · En pack de 4, a 12 € cada uno</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="20" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>15 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20posavasos%20Naturaleza%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20posavasos%20Naturaleza%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="posavasos-retrato" data-id="vlv-posavasos-frida" data-name="Viva la Vida · Posavasos Viva la Vida (cuadrado)" data-price="15" data-peso="60">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/posavasos-frida.jpg')">
+          <img src="images/viva-la-vida/posavasos-frida.jpg" alt="Posavasos cuadrado con un retrato de mujer con corona de flores" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Cocina</p>
+          <h3>Posavasos · Viva la Vida</h3>
+          <p class="hu-desc">Posavasos cuadrado de madera (diseño Viva la Vida), pintado en blanco y decorado a mano con decoupage: un retrato con corona de flores, calas y mariposas. La cara decorada lleva un acabado de resina UV y la trasera, barniz.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">15 €</span></div>
+            <p class="price-note">✦ IVA incluido · En pack de 4, a 12 € cada uno</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="10" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>15 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20posavasos%20Viva%20la%20Vida%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20posavasos%20Viva%20la%20Vida%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas algo especial de la colección? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
+
+<div class="product-page" id="pp-llaveros">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="llaveros" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Llaveros</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Llaveros de madera grabados al láser. Elige el color de la borla y, si quieres, un nombre por detrás.</p>
+    <div class="products-grid">
+      <div class="product-card vlv-card fade-in visible" id="llavero-colibri" data-id="vlv-llavero-colibri" data-name="Viva la Vida · Llavero colibrí" data-price="10" data-peso="20">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/llavero-colibri.jpg')">
+          <img src="images/viva-la-vida/llavero-colibri.jpg" alt="Llavero redondo de madera con un colibrí y la frase Pies, para qué los quiero si tengo alas para volar, con borla amarilla" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Llaveros</p>
+          <h3>Llavero · Colibrí</h3>
+          <p class="hu-desc">Llavero redondo de madera grabado al láser con un colibrí y la frase «Pies, ¿para qué los quiero si tengo alas para volar?». Con anilla metálica y borla del color que elijas. Si quieres, grabo un nombre por detrás.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">10 €</span></div>
+            <div class="price-display"><span class="label">Nombre por detrás</span><span class="amount">+ 3 €</span></div>
+            <p class="price-note">✦ IVA incluido · Se graba bajo pedido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Color de la borla</label>
+              <select data-opt="Borla"><option>Roja</option><option>Morada</option><option>Amarilla</option><option>Naranja</option><option>Azul</option><option>Verde</option><option>Rosa</option></select>
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Grabamos un nombre detrás?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="3">Sí (+3 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <input type="text" class="opt-input" data-opt="Nombre (detrás)" maxlength="15" placeholder="ej. Lucía" autocomplete="off">
+                <p class="opt-note">Máximo 15 caracteres.</p>
+              </div>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="20" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>10 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20llavero%20del%20colibr%C3%AD%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20llavero%20del%20colibr%C3%AD%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="llavero-retrato" data-id="vlv-llavero-retrato" data-name="Viva la Vida · Llavero Silueta Florida" data-price="10" data-peso="20">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/llavero-frida.jpg')">
+          <img src="images/viva-la-vida/llavero-frida.jpg" alt="Llavero redondo de madera con una mujer con corona de flores grabada y borla roja" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Llaveros</p>
+          <h3>Llavero · Silueta Florida</h3>
+          <p class="hu-desc">Llavero redondo de madera grabado al láser con una mujer con corona de flores. Con anilla metálica y borla del color que elijas. Si quieres, grabo un nombre por detrás.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio por unidad</span><span class="amount">10 €</span></div>
+            <div class="price-display"><span class="label">Nombre por detrás</span><span class="amount">+ 3 €</span></div>
+            <p class="price-note">✦ IVA incluido · Se graba bajo pedido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Color de la borla</label>
+              <select data-opt="Borla"><option>Roja</option><option>Morada</option><option>Amarilla</option><option>Naranja</option><option>Azul</option><option>Verde</option><option>Rosa</option></select>
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Grabamos un nombre detrás?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="3">Sí (+3 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <input type="text" class="opt-input" data-opt="Nombre (detrás)" maxlength="15" placeholder="ej. Lucía" autocomplete="off">
+                <p class="opt-note">Máximo 15 caracteres.</p>
+              </div>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="20" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>10 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20llavero%20Silueta%20Florida%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20llavero%20Silueta%20Florida%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas algo especial de la colección? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
+
+<div class="product-page" id="pp-bolsos">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="bolsos" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Bolsos y mochila</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Tote bags decoradas a mano en mi taller, y mochila y bolsitas cosidas a mano por una artesana local.</p>
+    <div class="products-grid">
+      <div class="product-card vlv-card fade-in visible" id="mochila" data-id="vlv-mochila" data-name="Viva la Vida · Mochila" data-price="40" data-peso="400">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/mochila.jpg')">
+          <img src="images/viva-la-vida/mochila.jpg" alt="Mochila negra con la parte delantera de tela de flores y retratos" loading="lazy">
+          <span class="limited-badge vlv-ultimas" data-ultimas="vlv-mochila" style="display:none;"></span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bolsos</p>
+          <h3>Mochila</h3>
+          <p class="hu-desc">Mochila con la parte delantera de tela tipo tapiz con flores y retratos, bolsillo con cremallera y tirantes. Cosida a mano por una artesana local con tela de licencia oficial.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">40 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="2" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>40 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20mochila%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20mochila%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="tote-pompones" data-id="vlv-tote-pompones" data-name="Viva la Vida · Tote bag pompones" data-price="18" data-peso="150">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/tote-pompones.jpg')">
+          <img src="images/viva-la-vida/tote-pompones.jpg" alt="Tote bag de algodón con un retrato con corona de flores sobre fondo amarillo y ribete de pompones rojos" loading="lazy">
+          <span class="personalizable-badge">Hecha a mano</span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bolsos</p>
+          <h3>Tote bag · Pompones</h3>
+          <p class="hu-desc">Bolsa de algodón decorada a mano con decoupage: un retrato con corona de flores sobre fondo amarillo, fijado a la tela con calor y cola textil. El marco lleva un ribete de pompones rojos cosido a mano.</p>
+          <p class="hu-desc"><strong>Cuidados:</strong> lavar a mano en agua fría, del revés y sin frotar la zona decorada. No usar lejía ni secadora. Si hace falta, planchar del revés, sin vapor.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">18 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="5" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>18 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20tote%20bag%20de%20pompones%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20tote%20bag%20de%20pompones%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="tote-retratos" data-id="vlv-tote-retratos" data-name="Viva la Vida · Tote bag cuatro retratos" data-price="18" data-peso="150">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/tote-retratos.jpg')">
+          <img src="images/viva-la-vida/tote-retratos.jpg" alt="Tote bag de algodón con cuatro retratos con corona de flores sobre fondo rosa y marcos dorados" loading="lazy">
+          <span class="personalizable-badge">Hecha a mano</span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bolsos</p>
+          <h3>Tote bag · Cuatro retratos</h3>
+          <p class="hu-desc">Bolsa de algodón decorada a mano con decoupage: cuatro retratos con corona de flores sobre fondo rosa, fijados a la tela con calor y cola textil, con los marcos dorados pintados a mano.</p>
+          <p class="hu-desc"><strong>Cuidados:</strong> lavar a mano en agua fría, del revés y sin frotar la zona decorada. No usar lejía ni secadora. Si hace falta, planchar del revés, sin vapor.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">18 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="5" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>18 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20tote%20bag%20de%20cuatro%20retratos%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20tote%20bag%20de%20cuatro%20retratos%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="bolsita-grande" data-id="vlv-bolsita-grande" data-name="Viva la Vida · Bolsita grande" data-price="20" data-peso="120">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/bolsita-grande.jpg')">
+          <img src="images/viva-la-vida/bolsita-grande.jpg" alt="Neceser grande de tela tipo tapiz con flores y retratos" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bolsos</p>
+          <h3>Bolsita grande</h3>
+          <p class="hu-desc">Neceser grande con cremallera, en tela tipo tapiz con flores y retratos. Cosida a mano por una artesana local con tela de licencia oficial.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">20 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="5" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>20 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20bolsita%20grande%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20bolsita%20grande%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="bolsita-pequena" data-id="vlv-bolsita-pequena" data-name="Viva la Vida · Bolsita pequeña" data-price="15" data-peso="80">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/bolsita-pequena.jpg')">
+          <img src="images/viva-la-vida/bolsita-pequena.jpg" alt="Estuche pequeño de tela tipo tapiz con flores y retratos" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Bolsos</p>
+          <h3>Bolsita pequeña · Estuche</h3>
+          <p class="hu-desc">Bolsita pequeña tipo estuche con cremallera, en tela tipo tapiz con flores y retratos. Cosida a mano por una artesana local con tela de licencia oficial.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">15 €</span></div>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="5" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>15 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20la%20bolsita%20peque%C3%B1a%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20la%20bolsita%20peque%C3%B1a%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas algo especial de la colección? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
+
+<div class="product-page" id="pp-decoracion">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="decoracion" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Decoración</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Piezas pintadas a mano para llenar de color cualquier rincón.</p>
+    <div class="products-grid" style="grid-template-columns:minmax(0,400px);justify-content:center;">
+      <div class="product-card vlv-card fade-in visible" id="colibri" data-id="vlv-colibri" data-name="Viva la Vida · Colibrí pintado a mano" data-price="32" data-peso="150">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/colibri.jpg')">
+          <img src="images/viva-la-vida/colibri.jpg" alt="Colibrí de madera pintado a mano con la frase Pies, para qué los quiero si tengo alas para volar" loading="lazy">
+          <span class="personalizable-badge">Pintado a mano</span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Decoración</p>
+          <h3>Colibrí · Alas para volar</h3>
+          <p class="hu-desc">Colibrí de madera de unos 20 cm, cortado y grabado al láser y pintado a mano pluma a pluma, con la frase «Pies, ¿para qué los quiero si tengo alas para volar?». Lleva una chapita por detrás para colgarlo en la pared. Una pieza decorativa llena de color: como es pintada a mano, cada colibrí es único.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio</span><span class="amount">32 €</span></div>
+            <div class="price-display"><span class="label">Medidas</span><span class="amount">≈ 20 cm</span></div>
+            <p class="price-note">✦ IVA incluido · Se pinta bajo pedido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Cantidad</label>
+              <input type="number" class="opt-input" data-qty min="1" max="10" value="1">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>32 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20colibr%C3%AD%20pintado%20a%20mano%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20colibr%C3%AD%20pintado%20a%20mano%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas algo especial de la colección? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
+<div class="product-page" id="pp-packs">
+<a href="#" class="back-btn" style="text-decoration:none;margin-bottom:0;">← Volver a Viva la Vida</a>
+<section class="cat-section" id="packs" style="padding-top:1.5rem;padding-bottom:2rem;">
+  <div class="hu-wrap">
+    <p class="section-label">Viva la Vida</p>
+    <h2 class="section-title">Packs</h2>
+    <div class="cat-divider"></div>
+    <p class="hu-sub">Combina piezas de la colección y ahorra.</p>
+    <div class="products-grid">
+      <div class="product-card vlv-card fade-in visible" id="pack-posavasos" data-id="vlv-pack-posavasos" data-name="Viva la Vida · Pack 4 posavasos" data-price="48" data-peso="240">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/pack-posavasos.jpg')">
+          <img src="images/viva-la-vida/pack-posavasos.jpg" style="object-fit:contain;" alt="Posavasos del loro y posavasos del retrato juntos" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Packs</p>
+          <h3>Pack · 4 posavasos</h3>
+          <p class="hu-desc">Cuatro posavasos decorados a mano con decoupage y resina UV. Tú eliges la combinación de diseños.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio del pack</span><span class="amount">48 €</span></div>
+            <p class="vlv-ahorro">Por separado 60 € · <strong>Ahorras 12 €</strong></p>
+            <p class="price-note">✦ IVA incluido · 12 € cada posavasos</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Diseños</label>
+              <select data-opt="Diseños"><option>2 Naturaleza + 2 Viva la Vida</option><option>4 Naturaleza</option><option>3 Naturaleza + 1 Viva la Vida</option><option>1 Naturaleza + 3 Viva la Vida</option><option>4 Viva la Vida</option></select>
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>48 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20pack%20de%204%20posavasos%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20pack%20de%204%20posavasos%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="pack-mesa" data-id="vlv-tabla-grande" data-name="Viva la Vida · Pack mesa (tabla grande + 2 posavasos)" data-price="68" data-peso="1020">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/pack-mesa.jpg?v=2')">
+          <img src="images/viva-la-vida/pack-mesa.jpg?v=2" style="object-fit:contain;" alt="Tabla grande de decoupage con los dos posavasos de la colección" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Packs</p>
+          <h3>Pack mesa</h3>
+          <p class="hu-desc">La tabla grande de decoupage (33 × 20 cm) con dos posavasos a juego. Un regalo completo para quien disfruta poniendo la mesa.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio del pack</span><span class="amount">68 €</span></div>
+            <div class="price-display"><span class="label">Dedicatoria en la tabla</span><span class="amount">+ 5 €</span></div>
+            <p class="vlv-ahorro">Por separado 75 € · <strong>Ahorras 7 €</strong></p>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Posavasos</label>
+              <select data-opt="Posavasos"><option>1 Naturaleza + 1 Viva la Vida</option><option>2 Naturaleza</option><option>2 Viva la Vida</option></select>
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Añadimos una dedicatoria grabada?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="5">Sí (+5 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <textarea class="opt-input" rows="2" data-opt="Dedicatoria" data-maxwords="20" placeholder="ej. Para ti, que llenas la casa de color"></textarea>
+                <p class="opt-note">Máximo 20 palabras.</p>
+              </div>
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>68 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20pack%20mesa%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20pack%20mesa%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="pack-paseo" data-id="vlv-tote-pompones" data-name="Viva la Vida · Pack paseo (tote + llavero)" data-price="25" data-peso="170">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/pack-paseo.jpg?v=2')">
+          <img src="images/viva-la-vida/pack-paseo.jpg?v=2" style="object-fit:contain;" alt="Tote bag de la colección con un llavero de madera" loading="lazy">
+          <span class="personalizable-badge">Nombre de regalo</span>
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Packs</p>
+          <h3>Pack paseo</h3>
+          <p class="hu-desc">Una tote bag decorada a mano y un llavero de madera grabado, a elegir. Y de regalo, grabo un nombre por detrás del llavero.</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio del pack</span><span class="amount">25 €</span></div>
+            <div class="price-display"><span class="label">Nombre en el llavero</span><span class="amount">Gratis</span></div>
+            <p class="vlv-ahorro">Por separado 28 € (31 € con nombre) · <strong>Ahorras hasta 6 €</strong></p>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row">
+              <label class="opt-label">Tote bag</label>
+              <select data-opt="Tote bag"><option data-id="vlv-tote-pompones">Pompones</option><option data-id="vlv-tote-retratos">Cuatro retratos</option></select>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Llavero</label>
+              <select data-opt="Llavero"><option>Colibrí</option><option>Silueta Florida</option></select>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Color de la borla</label>
+              <select data-opt="Borla"><option>Roja</option><option>Morada</option><option>Amarilla</option><option>Naranja</option><option>Azul</option><option>Verde</option><option>Rosa</option></select>
+            </div>
+            <div class="opt-row">
+              <label class="opt-label">Nombre detrás del llavero (gratis, opcional)</label>
+              <input type="text" class="opt-input" data-opt="Nombre (detrás)" data-optional maxlength="15" placeholder="ej. Lucía" autocomplete="off">
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>25 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20pack%20paseo%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20pack%20paseo%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+      <div class="product-card vlv-card fade-in visible" id="duo-tablas" data-id="vlv-tabla-grande" data-name="Viva la Vida · Dúo de tablas (grande + grabada)" data-price="66" data-peso="1580">
+        <div class="product-img" onclick="openLightbox('images/viva-la-vida/duo-tablas.jpg?v=3')">
+          <img src="images/viva-la-vida/duo-tablas.jpg?v=3" style="object-fit:contain;" alt="Tabla grande de decoupage y tabla grabada de la colección" loading="lazy">
+          <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
+          <span class="zoom-icon">🔍</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Viva la Vida · Packs</p>
+          <h3>Dúo de tablas</h3>
+          <p class="hu-desc">Las dos tablas de la colección: la grande de decoupage (33 × 20 cm) y la grabada con flores secas, yute y tarjeta (26,5 × 16 cm).</p>
+          <div class="price-block">
+            <div class="price-display"><span class="label">Precio del pack</span><span class="amount">66 €</span></div>
+            <div class="price-display"><span class="label">Dedicatoria (cada tabla)</span><span class="amount">+ 5 €</span></div>
+            <p class="vlv-ahorro">Por separado 74 € · <strong>Ahorras 8 €</strong></p>
+            <p class="price-note">✦ IVA incluido</p>
+          </div>
+          <div class="vlv-buy">
+          <div class="product-options">
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Dedicatoria en la tabla grande?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="5">Sí (+5 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <textarea class="opt-input" rows="2" data-opt="Dedicatoria tabla grande" data-maxwords="20" placeholder="ej. Para ti, que llenas la casa de color"></textarea>
+                <p class="opt-note">Máximo 20 palabras.</p>
+              </div>
+            </div>
+            <div class="opt-row vlv-toggle">
+              <label class="opt-label">¿Dedicatoria en la tabla grabada?</label>
+              <select data-toggle>
+                <option value="no" data-extra="0">No</option>
+                <option value="si" data-extra="5">Sí (+5 €)</option>
+              </select>
+              <div class="vlv-toggle-wrap" style="display:none;">
+                <textarea class="opt-input" rows="2" data-opt="Dedicatoria tabla grabada" data-maxwords="20" placeholder="ej. Con todo nuestro cariño"></textarea>
+                <p class="opt-note">Máximo 20 palabras.</p>
+              </div>
+            </div>
+            <div class="opt-price-row"><span>Total:</span><strong data-total>66 €</strong></div>
+          </div>
+          <p class="hu-msg" role="alert"></p>
+          <button type="button" class="btn-add-cart" style="margin-top:0;">Añadir al carrito</button>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Tengo%20una%20duda%20sobre%3A%20el%20d%C3%BAo%20de%20tablas%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact" target="_blank" rel="noopener" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
+          </div>
+          <a href="https://wa.me/34622562499?text=Hola%21%20Av%C3%ADsame%20cuando%20vuelvas%20a%20tener%3A%20el%20d%C3%BAo%20de%20tablas%20%28colecci%C3%B3n%20Viva%20la%20Vida%29" class="btn-contact vlv-aviso" target="_blank" rel="noopener" style="display:none;">Avísame cuando vuelva</a>
+        </div>
+      </div>
+    </div>
+    <p class="hu-nota">¿Buscas algo especial de la colección? <a href="https://wa.me/34622562499" target="_blank" rel="noopener">Escríbeme</a> y lo hablamos.</p>
+  </div>
+</section>
+</div>
+
+<footer>
+  <img src="images/logo.png" alt="MAMEMI Madera">
+  <span>© 2026 MAMEMI Madera · www.mamemimadera.es</span>
+  <span><a href="mailto:hola@mamemimadera.es">hola@mamemimadera.es</a> · <a href="https://wa.me/34622562499" target="_blank">WhatsApp</a></span>
+  <span><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Privacidad</a> · <a href="politica-cookies.html">Cookies</a> · <a href="condiciones-contratacion.html">Condiciones</a> · <a href="condiciones-contratacion.html#devoluciones">Devoluciones</a> · <a href="#" id="open-cookie-config">Configurar cookies</a></span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox(event)">✕</span>
+  <button class="lightbox-nav prev" id="lightbox-prev" onclick="lightboxMove(event, -1)" style="display:none;">‹</button>
+  <button class="lightbox-nav next" id="lightbox-next" onclick="lightboxMove(event, 1)" style="display:none;">›</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script src="cookies-banner.js"></script>
+<script src="carrito.js?v=20270101a"></script>
+<script src="compartir-producto.js?v=20261112a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STOCK = window.STOCK_LIMITE || {};
+  function num(v) { return parseFloat(v) || 0; }
+  function palabras(t) { return t.trim().split(/\s+/).filter(Boolean).length; }
+
+  document.querySelectorAll('.vlv-card').forEach(function (card) {
+    var base = num(card.dataset.price), id = card.dataset.id;
+    var msg = card.querySelector('.hu-msg'), total = card.querySelector('[data-total]');
+    var qtyEl = card.querySelector('[data-qty]');
+
+    // Unidades: agotado (0) o «Últimas N» (3 o menos). Se cambian solo en carrito.js (STOCK_LIMITE)
+    var lim = Object.prototype.hasOwnProperty.call(STOCK, id) ? STOCK[id] : undefined;
+    if (lim === 0) card.classList.add('agotado');
+    var ult = card.querySelector('[data-ultimas]');
+    if (ult && lim > 0 && lim <= 3) { ult.textContent = lim === 1 ? 'Última unidad' : 'Últimas ' + lim + ' unidades'; ult.style.display = ''; }
+    if (qtyEl && lim > 0) qtyEl.max = Math.min(num(qtyEl.max) || lim, lim);
+
+    function qty() { if (!qtyEl) return 1; var q = Math.max(1, Math.min(num(qtyEl.max) || 50, parseInt(qtyEl.value) || 1)); return q; }
+    function extras() {
+      var e = 0;
+      card.querySelectorAll('select[data-toggle]').forEach(function (s) { e += num(s.selectedOptions[0].dataset.extra); });
+      return e;
+    }
+    function actualizar() {
+      card.querySelectorAll('select[data-toggle]').forEach(function (s) {
+        s.closest('.vlv-toggle').querySelector('.vlv-toggle-wrap').style.display = s.value === 'si' ? 'block' : 'none';
+      });
+      if (total) total.textContent = ((base + extras()) * qty()) + ' €';
+    }
+    card.addEventListener('change', actualizar);
+    card.addEventListener('input', function (e) { e.target.classList.remove('field-required'); if (msg) msg.textContent = ''; actualizar(); });
+
+    var btn = card.querySelector('.btn-add-cart');
+    if (btn) btn.addEventListener('click', function () {
+      var opts = {}, error = null;
+      card.querySelectorAll('select[data-opt]').forEach(function (s) { opts[s.dataset.opt] = s.value; });
+      var idLinea = id;
+      card.querySelectorAll('select[data-opt]').forEach(function (s) { var o = s.selectedOptions[0]; if (o && o.dataset.id) idLinea = o.dataset.id; });
+      card.querySelectorAll('input[data-optional]').forEach(function (f) { var t = f.value.trim().replace(/\s+/g, ' '); if (t) opts[f.dataset.opt] = t; });
+      card.querySelectorAll('select[data-toggle]').forEach(function (s) {
+        if (s.value !== 'si' || error) return;
+        var f = s.closest('.vlv-toggle').querySelector('[data-opt]'), t = f.value.trim().replace(/\s+/g, ' ');
+        if (!t) { error = ['Escribe el texto de «' + f.dataset.opt + '» o elige «No».', f]; return; }
+        if (f.dataset.maxwords && palabras(t) > num(f.dataset.maxwords)) { error = ['«' + f.dataset.opt + '» puede tener como máximo ' + f.dataset.maxwords + ' palabras.', f]; return; }
+        opts[f.dataset.opt] = t;
+      });
+      if (error) { msg.textContent = error[0]; error[1].classList.add('field-required'); error[1].focus(); return; }
+      if (typeof window.addToCart !== 'function') { msg.textContent = 'No se ha podido añadir al carrito. Recarga la página e inténtalo de nuevo.'; return; }
+      window.addToCart({ id: idLinea, name: card.dataset.name, price: base + extras(), qty: qty(), peso: num(card.dataset.peso), options: opts });
+    });
+    actualizar();
+  });
+
+  // Portada con apartados (#cocina, #llaveros, #bolsos, #packs); los enlaces a un producto (#tabla-grande…) abren su apartado
+  var PAGINAS = { 'cocina': 'pp-cocina', 'llaveros': 'pp-llaveros', 'bolsos': 'pp-bolsos', 'packs': 'pp-packs', 'decoracion': 'pp-decoracion' };
+  var NOMBRES = { 'cocina': 'Cocina', 'llaveros': 'Llaveros', 'bolsos': 'Bolsos y mochila', 'packs': 'Packs', 'decoracion': 'Decoración' };
+  function ruta(subir) {
+    var h = (location.hash || '').replace('#', ''), id = PAGINAS[h], ficha = null;
+    if (!id && h) { ficha = document.getElementById(h); var pp = ficha && ficha.closest('.product-page'); if (pp) { id = pp.id; h = Object.keys(PAGINAS).filter(function (k) { return PAGINAS[k] === id; })[0]; } else ficha = null; }
+    $('vlv-portada').style.display = id ? 'none' : '';
+    Object.keys(PAGINAS).forEach(function (k) { $(PAGINAS[k]).classList.toggle('active', PAGINAS[k] === id); });
+    $('breadcrumb').innerHTML = '<a href="index.html">Inicio</a> · ' + (id ? '<a href="#">Viva la Vida</a> · ' + NOMBRES[h] : 'Viva la Vida');
+    if (ficha) setTimeout(function () { ficha.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); }, 50);
+    else if (subir) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { ruta(true); });
+  ruta(false);
+
+  window.openLightbox = function (src) { $('lightbox-img').src = src; $('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; };
+  window.closeLightbox = function (e) { if (e) e.stopPropagation(); $('lightbox').classList.remove('active'); document.body.style.overflow = ''; };
+  window.lightboxMove = function (e) { if (e) e.stopPropagation(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeLightbox(); });
+})();
+</script>
+</body>
+</html>
