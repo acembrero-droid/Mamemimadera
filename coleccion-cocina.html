@@ -11,7 +11,7 @@
       --wood-deep: #5a3a1a; --mint: #a8c5b5; --mint-light: #e0ede8;
       --mint-dark: #6a9e8a; --cream: #fdf8f0; --cream2: #f9f2e4;
       --text: #3a2510; --text-mid: #6b4c2a; --shadow: rgba(90,58,26,0.13);
-      --ocean: #1a4a7a; --forest: #2d6a4f; --autumn: #b5651d; --invierno: #9e2a2f;
+      --ocean: #1a4a7a; --forest: #2d6a4f; --autumn: #b5651d; --invierno: #9e2a2f; --vivalavida: #1f8a8a; --arbol: #8b5e3c;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -54,6 +54,11 @@
     .product-card { background: #fff; border-radius: 20px; border: 1.5px solid var(--wood-light); overflow: hidden; box-shadow: 0 4px 20px var(--shadow); transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; }
     .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px var(--shadow); }
     .product-card.mar { border-top: 3px solid var(--ocean); }
+    .product-card.vivalavida { border-top: 3px solid var(--vivalavida); }
+    .product-card.arbol { border-top: 3px solid var(--arbol); }
+    .vivalavida-badge, .arbol-badge { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 3; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 20px; }
+    .vivalavida-badge { background: var(--vivalavida); }
+    .arbol-badge { background: var(--arbol); }
     .product-card.montana { border-top: 3px solid var(--forest); }
     .product-card.otono { border-top: 3px solid var(--autumn); }
     .product-card.invierno { border-top: 3px solid var(--invierno); }
@@ -301,10 +306,10 @@
       </div>
     </div>
 
-    <div class="product-card fade-in" id="tabla-viva-la-vida">
+    <div class="product-card vivalavida fade-in" id="tabla-viva-la-vida">
       <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grande.jpg?v=2')">
         <img src="images/viva-la-vida/tabla-grande.jpg?v=2" alt="Tabla grande Viva la Vida decorada con decoupage de flores, mariposas y un retrato con corona de flores" style="object-position:center;">
-        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="vivalavida-badge">🌼 Viva la Vida</span>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
@@ -561,11 +566,11 @@
 <div class="product-page" id="page-tablas-grabadas">
   <button class="back-btn" onclick="showGrid()">← Volver a Colección Cocina</button>
   <div class="products-grid">
-    <div class="product-card fade-in" id="tabla-arbol">
+    <div class="product-card arbol fade-in" id="tabla-arbol">
       <div class="product-img t-galeria t-gal-cuadrada">
         <img class="activa" src="images/tabla-arbol-grabado.jpg" alt="Tabla de cocina de madera oscura con un árbol grabado al láser, cuerda de yute, flor seca y etiqueta MAMEMI">
         <img src="images/tabla-arbol-grabado-detalle.jpg" alt="Detalle del árbol grabado al láser sobre la tabla de madera" loading="lazy">
-        <span class="personalizable-badge">Grabado láser</span>
+        <span class="arbol-badge">🌳 Árbol</span>
         <button type="button" class="tg-btn tg-prev" aria-label="Foto anterior">‹</button>
         <button type="button" class="tg-btn tg-next" aria-label="Foto siguiente">›</button>
         <div class="tg-dots"><span class="on"></span><span></span></div>
@@ -602,10 +607,10 @@
         <a href="https://wa.me/34622562499?text=Hola!%20Me%20interesa%20la%20tabla%20de%20cocina%20%C3%81rbol%20grabada%20al%20l%C3%A1ser" class="btn-contact" target="_blank" style="margin-top:0.4rem;">¿Dudas? Escríbeme</a>
       </div>
     </div>
-    <div class="product-card fade-in" id="tabla-silueta-florida">
+    <div class="product-card vivalavida fade-in" id="tabla-silueta-florida">
       <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grabada.jpg?v=2')">
         <img src="images/viva-la-vida/tabla-grabada.jpg?v=2" alt="Tabla de madera con la Silueta Florida grabada al láser, flores secas, yute y tarjeta" style="object-position:center 60%;">
-        <span class="personalizable-badge">Colección Viva la Vida</span>
+        <span class="vivalavida-badge">🌼 Viva la Vida</span>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">

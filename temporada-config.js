@@ -105,7 +105,7 @@ window.TEMPORADA_CONFIG = {
       intro: 'Regalos grabados a mano para el 19 de marzo: llaveros, abrebotellas, tablas, vasos y pequeños detalles con su nombre o esa frase que solo entendéis vosotros.',
       subPortada: 'Regalos grabados para el 19 de marzo',
       imagenPortada: 'images/esencia-llavero-3en1.jpg',
-      colores: { acento: '#5f6f4c', suave: '#e6eadc', fondo: '#f7f8f2' },
+      colores: { acento: '#8b5e3c', suave: '#f5e9d6', fondo: '#fdf8f0' },
       aviso: '💛 Pide con tiempo: cada pieza se graba a mano y en estas fechas los plazos se alargan.',
       productos: [
         { carrito: true, id: 'padre-llavero-3en1', nombre: 'Llavero 3 en 1', precio: '18 €', peso: 30, imagen: 'images/esencia-llavero-3en1.jpg', etiqueta: 'El favorito',
@@ -154,6 +154,7 @@ window.TEMPORADA_CONFIG = {
             { nombre: '¿Lo personalizamos?', valores: ['No, tal cual', { texto: 'Sí, con un nombre o una frase', extra: 5 }] },
             { nombre: 'Nombre o frase a grabar', tipo: 'texto', placeholder: 'ej. El bar de Toni', maximo: 60, siElige: ['¿Lo personalizamos?', 1] }
           ] },
+        { ficha: 'pitarras', nombre: 'Pájaros en vuelo · Pitarra' },
         { carrito: true, id: 'padre-lapiz', nombre: 'Lápiz de madera', precio: '8 €', peso: 20, imagen: 'images/esencia-lapiz-producto.jpg',
           descripcion: 'Para que no se quede nunca sin tinta y pueda sacarle punta con una navaja. Lápiz de madera con su nombre grabado al láser, incluido en el precio.',
           opciones: [ { nombre: 'Nombre', tipo: 'texto', placeholder: 'ej. Papá Manolo (máx. 3 palabras)', maximo: 30 } ] }
