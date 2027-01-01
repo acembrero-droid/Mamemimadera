@@ -25,7 +25,7 @@
     'tabla-invierno': 2,
     'collar-luna-negra': 0,
     // Colección Viva la Vida (el aviso «Últimas N» solo sale con 3 o menos).
-    // Los packs comparten unidades: el pack mesa y el dúo cuentan como tabla grande, y el pack paseo como la tote elegida.
+    // Los packs comparten unidades: el pack cocina y el dúo cuentan como tabla grande, y el pack paseo como la tote elegida.
     'vlv-tabla-grande': 10,
     'vlv-tabla-grabada': 10,
     'vlv-posavasos-loro': 20,
