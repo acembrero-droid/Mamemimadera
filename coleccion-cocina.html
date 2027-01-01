@@ -53,15 +53,15 @@
     .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.8rem; align-items: start; }
     .product-card { background: #fff; border-radius: 20px; border: 1.5px solid var(--wood-light); overflow: hidden; box-shadow: 0 4px 20px var(--shadow); transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; }
     .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px var(--shadow); }
-    .product-card.mar { border-top: 3px solid var(--ocean); }
-    .product-card.vivalavida { border-top: 3px solid var(--vivalavida); }
-    .product-card.arbol { border-top: 3px solid var(--arbol); }
+    .product-card.mar { border-top: none; }
+    .product-card.vivalavida { border-top: none; }
+    .product-card.arbol { border-top: none; }
     .vivalavida-badge, .arbol-badge { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 3; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 20px; }
     .vivalavida-badge { background: var(--vivalavida); }
     .arbol-badge { background: var(--arbol); }
-    .product-card.montana { border-top: 3px solid var(--forest); }
-    .product-card.otono { border-top: 3px solid var(--autumn); }
-    .product-card.invierno { border-top: 3px solid var(--invierno); }
+    .product-card.montana { border-top: none; }
+    .product-card.otono { border-top: none; }
+    .product-card.invierno { border-top: none; }
     .product-img { position: relative; height: 300px; overflow: hidden; cursor: zoom-in; }
     .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
     .product-card:hover .product-img img { transform: scale(1.05); }
@@ -270,13 +270,13 @@
     <div class="product-card invierno fade-in" id="tabla-navidad" data-navidad>
       <div class="product-img" onclick="openLightbox('images/tabla_invierno.jpg')">
         <img src="images/tabla_invierno.jpg" alt="Navidad">
-        <span class="invierno-badge">🌲 Navidad</span>
+        <span class="invierno-badge">Navidad</span>
         <div class="cinta cinta-ultimas-invierno"><span class="cinta-title" data-stock-label="tabla-invierno">Últimas 2 unidades</span></div>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
         <p class="product-cat">Colección Cocina · Tablas de cocina</p>
-        <span class="edicion-tag">🎄 Edición Especial Navidad</span>
+        <span class="edicion-tag">Edición Especial Navidad</span>
         <h3>Tabla de cocina · Navidad</h3>
         <p class="product-desc">Tabla de presentación en madera de gran calidad, decorada a mano mediante decoupage con un delicado diseño inspirado en la decorción Navideña, como el acebo, las bayas rojas y las ramitas de hojas perennes, de forma totalmente orgánica sobre la veta natural de la madera. Protegida con un acabado de barniz de grado alimentario satinado, por lo que puedes presentar tus platos con total seguridad por el lado decorado. Por el otro lado, la madera está nutrida con aceite apto para el contacto con alimentos, de calidad mineral.</p>
         <div class="price-block">
@@ -309,7 +309,7 @@
     <div class="product-card vivalavida fade-in" id="tabla-viva-la-vida">
       <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grande.jpg?v=2')">
         <img src="images/viva-la-vida/tabla-grande.jpg?v=2" alt="Tabla grande Viva la Vida decorada con decoupage de flores, mariposas y un retrato con corona de flores" style="object-position:center;">
-        <span class="vivalavida-badge">🌼 Viva la Vida</span>
+        <span class="vivalavida-badge">Viva la Vida</span>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
@@ -348,7 +348,7 @@
     <div class="product-card otono fade-in">
       <div class="product-img" onclick="openLightbox('images/tabla_otono2.jpg')">
         <img src="images/tabla_otono2.jpg" alt="Tabla cocina Otoño" style="object-position:center 70%;">
-        <span class="otono-badge">🍂 Otoño</span>
+        <span class="otono-badge">Otoño</span>
         <div class="cinta cinta-ultimas-otono"><span class="cinta-title" data-stock-label="tabla-otono">Últimas 2 unidades</span></div>
         <span class="zoom-icon">🔍</span>
       </div>
@@ -403,7 +403,7 @@
           </div>
         </div>
         <span class="zoom-icon">🔍</span>
-        <span class="mar-badge">🌊 Mar</span>
+        <span class="mar-badge">Mar</span>
         <div class="cinta cinta-ultimas-mar"><span class="cinta-title" data-stock-label="tabla-mar">Últimas 2 unidades</span></div>
       </div>
       <div class="product-body">
@@ -440,7 +440,7 @@
     <div class="product-card montana agotado fade-in">
       <div class="product-img" onclick="openLightbox('images/tabla_montana.jpg')">
         <img src="images/tabla_montana.jpg" alt="Tabla cocina Montaña (agotada)">
-        <span class="montana-badge">🌿 Montaña</span>
+        <span class="montana-badge">Montaña</span>
         <div class="agotado-sign">
           <span class="agotado-title">¡Agotada!</span>
         </div>
@@ -570,7 +570,7 @@
       <div class="product-img t-galeria t-gal-cuadrada">
         <img class="activa" src="images/tabla-arbol-grabado.jpg" alt="Tabla de cocina de madera oscura con un árbol grabado al láser, cuerda de yute, flor seca y etiqueta MAMEMI">
         <img src="images/tabla-arbol-grabado-detalle.jpg" alt="Detalle del árbol grabado al láser sobre la tabla de madera" loading="lazy">
-        <span class="arbol-badge">🌳 Árbol</span>
+        <span class="arbol-badge">Árbol</span>
         <button type="button" class="tg-btn tg-prev" aria-label="Foto anterior">‹</button>
         <button type="button" class="tg-btn tg-next" aria-label="Foto siguiente">›</button>
         <div class="tg-dots"><span class="on"></span><span></span></div>
@@ -610,7 +610,7 @@
     <div class="product-card vivalavida fade-in" id="tabla-silueta-florida">
       <div class="product-img" onclick="openLightbox('images/viva-la-vida/tabla-grabada.jpg?v=2')">
         <img src="images/viva-la-vida/tabla-grabada.jpg?v=2" alt="Tabla de madera con la Silueta Florida grabada al láser, flores secas, yute y tarjeta" style="object-position:center 60%;">
-        <span class="vivalavida-badge">🌼 Viva la Vida</span>
+        <span class="vivalavida-badge">Viva la Vida</span>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
@@ -649,12 +649,12 @@
     <div class="product-card invierno fade-in" id="tabla-ciervo" data-navidad>
       <div class="product-img" onclick="openLightbox('images/tabla-ciervo-navidad.jpg')">
         <img src="images/tabla-ciervo-navidad.jpg" alt="Tabla de cocina con un ciervo grabado al láser, cuerda de yute con abalorios de madera y decoración navideña" style="object-position:center 62%;">
-        <span class="invierno-badge">🦌 Navidad</span>
+        <span class="invierno-badge">Navidad</span>
         <span class="zoom-icon">🔍</span>
       </div>
       <div class="product-body">
         <p class="product-cat">Colección Cocina · Tablas de cocina</p>
-        <span class="edicion-tag">🎄 Edición Especial Navidad</span>
+        <span class="edicion-tag">Edición Especial Navidad</span>
         <h3>Tabla de cocina · Ciervo</h3>
         <p class="product-desc">Tabla de presentación en madera de alta calidad con un ciervo grabado al láser, un guiño a los renos de Navidad en su versión ibérica. La madera está hidratada por ambas caras con aceite de calidad mineral. Lleva una decoración de cuerda de yute con abalorios de madera, para colgarla o para regalarla tal cual.</p>
         <div class="price-block">
