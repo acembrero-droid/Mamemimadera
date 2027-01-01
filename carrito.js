@@ -34,7 +34,8 @@
     'vlv-bolsita-grande': 0,
     'vlv-bolsita-pequena': 0,
     'vlv-tote-pompones': 5,
-    'vlv-tote-retratos': 5
+    'vlv-tote-retratos': 5,
+    'vlv-pulsera-filigrana': 10   // piezas doradas de filigrana disponibles (total entre los tres colores)
   };
   window.STOCK_LIMITE = STOCK_LIMITE;
   function limiteDe(id) { return Object.prototype.hasOwnProperty.call(STOCK_LIMITE, id) ? STOCK_LIMITE[id] : undefined; }
