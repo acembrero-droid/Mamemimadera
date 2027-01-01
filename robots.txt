@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mamemimadera.es/sitemap.xml
+Sitemap: https://mamemimadera.es/sitemap-esencia.xml

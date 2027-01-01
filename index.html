@@ -614,7 +614,7 @@
   });
 </script>
 
-<script src="temporada-config.js?v=20261214a"></script>
+<script src="temporada-config.js?v=20270101a"></script>
 <script>
   (function () {
     var c = window.TEMPORADA_CONFIG; if (!c) return;
@@ -623,6 +623,9 @@
     if (b && t.etiqueta) b.textContent = t.etiqueta;
     if (i && t.imagenPortada) i.src = t.imagenPortada;
     if (s && t.subPortada) s.textContent = t.subPortada;
+    // entre temporadas: la tarjeta pasa al final de «Mis categorías»
+    var card = document.getElementById('cat-temporada');
+    if (t.portadaAlFinal && card && card.parentNode) card.parentNode.appendChild(card);
     // desplegable del menú: los productos de la temporada activa (se actualiza solo al cambiar de temporada)
     var dd = document.getElementById('navTemporada'), li = document.getElementById('navTemporadaLi');
     var n = 0;

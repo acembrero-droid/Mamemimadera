@@ -23,10 +23,20 @@
 //        }
 //      Para quitarlo cuando acabe la temporada, borra su bloque (o cambia la temporada activa).
 //    · o un aviso "Próximamente":            proximamente: true
+//
+//  CAMBIOS AUTOMÁTICOS POR FECHA (abajo, en "cambios"):
+//    { desde: '2027-01-07', activa: 'entre' }  → a partir de ese día (00:00) se activa esa temporada sola.
+//    Si hay varios, manda el último cuya fecha ya ha llegado. Para desactivarlo, borra la línea.
+//  portadaAlFinal: true → la tarjeta de la portada se mueve al final de "Mis categorías"
+//    (para que una tarjeta de "Próximamente" no ocupe el primer puesto).
 // ──────────────────────────────────────────────────────────────────────────────
 window.TEMPORADA_CONFIG = {
 
   activa: 'navidad',
+
+  cambios: [
+    { desde: '2027-01-07', activa: 'entre' }   // pasado Reyes: modo "entre temporadas"
+  ],
 
   temporadas: {
 
@@ -58,6 +68,31 @@ window.TEMPORADA_CONFIG = {
       ]
     },
 
+    // Entre temporadas: la página sigue viva (no se pierde la dirección), sin productos a la venta.
+    entre: {
+      emoji: '✨',
+      etiqueta: '✨ Próximamente',
+      titulo: 'Cositas de Temporada',
+      intro: 'Ahora mismo estoy preparando la próxima temporada. Muy pronto encontrarás aquí más novedades hechas a mano.',
+      subPortada: 'Próximamente más novedades',
+      imagenPortada: 'images/puerta.jpg',
+      portadaAlFinal: true,
+      colores: { acento: '#8b6a4f', suave: '#f1e7dc', fondo: '#fbf7f2' },
+      productos: [
+        {
+          nombre: 'Próximamente más novedades',
+          descripcion: 'Estoy preparando las piezas de la próxima temporada. Vuelve pronto para verlas.',
+          proximamente: true
+        },
+        {
+          nombre: '¿Necesitas algo especial ya?',
+          descripcion: 'Si tienes una celebración cerca o buscas un detalle personalizado, escríbeme y lo preparamos juntos.',
+          enlace: 'https://wa.me/34622562499?text=' + encodeURIComponent('Hola! Quería preguntarte por un encargo personalizado'),
+          textoEnlace: 'Escríbeme por WhatsApp'
+        }
+      ]
+    },
+
     primavera: {
       emoji: '🌸',
       etiqueta: '🌸 Bodas y comuniones',
@@ -78,3 +113,12 @@ window.TEMPORADA_CONFIG = {
 
   }
 };
+
+// Aplica los cambios automáticos por fecha (no tocar)
+(function (c) {
+  var hoy = new Date();
+  (c.cambios || []).forEach(function (x) {
+    var d = new Date(x.desde + 'T00:00:00');
+    if (!isNaN(d) && hoy >= d && c.temporadas[x.activa]) c.activa = x.activa;
+  });
+})(window.TEMPORADA_CONFIG);

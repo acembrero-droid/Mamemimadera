@@ -610,7 +610,7 @@
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="temporada-config.js?v=20261214a"></script>
+<script src="temporada-config.js?v=20270101a"></script>
 <script>
   (function () {
     var cfg = window.TEMPORADA_CONFIG || {};
@@ -709,7 +709,7 @@
       var tag = p.proximamente ? 'Próximamente' : p.etiqueta;
       var action = '';
       if (p.carrito) action = '<button class="t-btn" data-i="' + i + '">Añadir al carrito</button>';
-      else if (p.enlace) action = '<a class="t-btn" href="' + esc(p.enlace) + '">' + esc(p.textoEnlace || 'Ver más') + '</a>';
+      else if (p.enlace) action = '<a class="t-btn" href="' + esc(p.enlace) + '"' + (/^https?:/.test(p.enlace) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.textoEnlace || 'Ver más') + '</a>';
       card.innerHTML =
         '<div class="t-img">' + img + (tag ? '<span class="t-tag">' + esc(tag) + '</span>' : '') + '</div>' +
         '<div class="t-body"><h3>' + esc(p.nombre) + '</h3><p>' + esc(p.descripcion) + '</p>' +
