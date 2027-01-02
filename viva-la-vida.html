@@ -167,6 +167,7 @@
     .vlv-card.agotado .product-img img { filter: grayscale(0.35) brightness(0.95); }
     .vlv-card.agotado .vlv-buy { display: none; }
     .vlv-card.agotado .vlv-aviso { display: block !important; margin-top: 0.6rem; }
+    #pack-paseo .product-img #paseo-llavero { position: absolute; inset: auto 0.8rem 0.8rem auto; height: auto; width: 34%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 2; }
   </style>
   <link rel="icon" type="image/png" href="/images/favicon-mamemi.png">
   <link rel="apple-touch-icon" href="/images/favicon-mamemi.png">
@@ -793,8 +794,9 @@
     <p class="hu-sub">Combina piezas de la colección y ahorra.</p>
     <div class="products-grid">
       <div class="product-card vlv-card fade-in visible" id="pack-paseo" data-id="vlv-tote-pompones" data-name="Pack paseo · Viva la Vida (tote + llavero)" data-price="25" data-peso="170">
-        <div class="product-img" onclick="openLightbox('images/viva-la-vida/pack-paseo.jpg?v=4')">
-          <img src="images/viva-la-vida/pack-paseo.jpg?v=4" style="object-fit:contain;" alt="Tote bag de la colección con un llavero de madera" loading="lazy">
+        <div class="product-img" onclick="openLightbox(document.getElementById('paseo-img').getAttribute('src'))">
+          <img id="paseo-img" src="images/viva-la-vida/pack-paseo.jpg?v=4" style="object-fit:contain;" alt="Tote bag de la colección con un llavero de madera" loading="lazy">
+          <img id="paseo-llavero" class="paseo-inset" src="" alt="Llavero elegido" style="display:none;">
           <span class="personalizable-badge">Nombre de regalo</span>
           <div class="agotado-sign"><span class="agotado-title">Agotado</span><span class="agotado-sub">Vuelve pronto</span></div>
           <span class="zoom-icon">🔍</span>
@@ -817,7 +819,7 @@
             </div>
             <div class="opt-row">
               <label class="opt-label">Llavero</label>
-              <select data-opt="Llavero"><option>Colibrí</option><option>Silueta Florida</option></select>
+              <select data-opt="Llavero"><option>Silueta Florida</option><option>Colibrí</option></select>
             </div>
             <div class="opt-row">
               <label class="opt-label">Color de la borla</label>
@@ -1004,6 +1006,25 @@
     });
     actualizar();
   });
+
+  // Pack paseo: la foto cambia según la tote y el llavero elegidos (Fiesta + Silueta Florida = foto del pack)
+  (function () {
+    var card = document.getElementById('pack-paseo'); if (!card) return;
+    var img = document.getElementById('paseo-img'), ins = document.getElementById('paseo-llavero');
+    var TOTE = { 'Fiesta': 'images/viva-la-vida/tote-pompones.jpg?v=2', 'Estilo Pop': 'images/viva-la-vida/tote-retratos.jpg?v=2' };
+    var POS = { 'Fiesta': 'center 62%', 'Estilo Pop': 'center 66%' };
+    var LLAV = { 'Silueta Florida': 'images/viva-la-vida/llavero-frida.jpg?v=2', 'Colibrí': 'images/viva-la-vida/llavero-colibri.jpg?v=2' };
+    function foto() {
+      var t = card.querySelector('select[data-opt="Tote bag"]').value, l = card.querySelector('select[data-opt="Llavero"]').value;
+      if (t === 'Fiesta' && l === 'Silueta Florida') {
+        img.src = 'images/viva-la-vida/pack-paseo.jpg?v=4'; img.style.objectFit = 'contain'; img.style.objectPosition = ''; ins.style.display = 'none';
+      } else {
+        img.src = TOTE[t]; img.style.objectFit = 'cover'; img.style.objectPosition = POS[t];
+        ins.src = LLAV[l]; ins.style.display = '';
+      }
+    }
+    card.addEventListener('change', function (e) { if (e.target.matches('select[data-opt="Tote bag"], select[data-opt="Llavero"]')) foto(); });
+  })();
 
   // Portada con apartados (#cocina, #llaveros, #bolsos, #packs); los enlaces a un producto (#tabla-grande…) abren su apartado
   var PAGINAS = { 'cocina': 'pp-cocina', 'llaveros': 'pp-llaveros', 'bolsos': 'pp-bolsos', 'packs': 'pp-packs', 'decoracion': 'pp-decoracion', 'bisuteria': 'pp-bisuteria' };
